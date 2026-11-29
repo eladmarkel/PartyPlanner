@@ -200,7 +200,8 @@ body{background:#F6F3FC}
 .seg.tiles{gap:10px}
 .seg.tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;border:2px solid transparent;background:#F6F3FC;border-radius:18px;padding:12px 6px;font-size:17px}
 .seg.tiles button:hover{border-color:#CFC4E6}
-.seg.tiles button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg.tiles button[aria-pressed="true"]{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+.seg.tiles[data-key="drinkers"] .ti{width:40px;height:40px}
 .seg.tiles .ti{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .next-wrap,#calc-wrap{margin-top:18px}
 .next-wrap .btn,#calc-wrap .btn{width:100%;font-size:20px;min-height:58px;border-radius:18px}
@@ -467,9 +468,9 @@ body{background:#F6F3FC}
     <div class="field">
       <span class="field-label" id="lbl-drink">כמה החבר'ה שותים, בממוצע?</span>
       <div class="seg tiles" role="group" aria-labelledby="lbl-drink" data-key="drinkers">
-        <button type="button" data-v="1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.81 14H17.19L16.8 19.2H7.2Z" fill="currentColor" fill-opacity=".85" stroke="none"/><path d="M6 3h12l-1.2 16.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/></svg><span>קצת</span></button>
-        <button type="button" data-v="2"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.44 9H17.56L16.8 19.2H7.2Z" fill="currentColor" fill-opacity=".85" stroke="none"/><path d="M6 3h12l-1.2 16.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/></svg><span>בינוני</span></button>
-        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.19 5.5H17.81L16.8 19.2H7.2Z" fill="currentColor" fill-opacity=".85" stroke="none"/><path d="M6 3h12l-1.2 16.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/></svg><span>הרבה</span></button>
+        <button type="button" data-v="1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.61 15H17.39L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.41 12.8H17.59L17.39 15H6.61Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>קצת</span></button>
+        <button type="button" data-v="2"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.24 11H17.76L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.04 8.8H17.96L17.76 11H6.24Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>בינוני</span></button>
+        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.92 7.5H18.08L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M5.71 5.3H18.29L18.08 7.5H5.92Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>הרבה</span></button>
       </div>
     </div>
    </div>
