@@ -32,7 +32,7 @@
   --beer:#E8962A; --beer-ink:#7A4506; --beer-tint:#FFF0DA;
   --wine:#B23A62; --wine-ink:#7A1F3F; --wine-tint:#FBE5EE;
   --cock:#14917A; --cock-ink:#0B5C4D; --cock-tint:#DDF3EE;
-  --lime:#C9DC4E;
+  --lime:#C9DC4E; --sel:#8FE1E3;
   --display:"Karantina", "Assistant", sans-serif;
   --body:"Assistant", system-ui, sans-serif;
 }
@@ -159,10 +159,12 @@ footer{margin-top:36px;text-align:center;color:var(--ink-soft);font-size:14px}
 
 .gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px;z-index:10}
 .gate-card{max-width:380px;text-align:center}
+.gate-card h2:focus{outline:0}
 .gate-card h2{font-size:48px;margin:16px 0 8px}
 .gate-card .btns{display:flex;gap:10px;margin-top:20px}
 .gate-card .btn{flex:1}
 .btn.dark{background:var(--ink);color:#fff}
+.gate-card .btn.ghost:hover{background:#ECE6F8}
 .hidden{display:none !important}
 #results.waiting .actions,#results.waiting .final{display:none}
 #results.locked #res-body,#results.locked .actions,#results.locked .final{display:none}
@@ -200,7 +202,7 @@ body{background:#F6F3FC}
 .seg.tiles{gap:10px}
 .seg.tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;border:2px solid transparent;background:#F6F3FC;border-radius:18px;padding:12px 6px;font-size:17px}
 .seg.tiles button:hover{border-color:#CFC4E6}
-.seg.tiles button[aria-pressed="true"]{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+.seg.tiles button[aria-pressed="true"]{background:var(--sel);border-color:var(--ink);color:var(--ink)}
 .seg.tiles[data-key="drinkers"] .ti{width:40px;height:40px}
 .seg.tiles .ti{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .next-wrap,#calc-wrap{margin-top:18px}
@@ -252,10 +254,10 @@ body{background:#F6F3FC}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-card">
     <svg viewBox="0 0 296 226" width="130" aria-hidden="true"><use href="#ill-trio"/></svg>
-    <h2 id="gate-title">רגע לפני שמתחילים</h2>
+    <h2 id="gate-title" tabindex="-1">רגע לפני שמתחילים</h2>
     <p id="gate-text">האתר עוסק באלכוהול ומיועד לבני 18 ומעלה. מלאו לך 18?</p>
     <div class="btns" id="gate-btns">
-      <button class="btn dark" id="gate-yes">כן, אני מעל 18</button>
+      <button class="btn ghost" id="gate-yes">כן, אני מעל 18</button>
       <button class="btn ghost" id="gate-no">עוד לא</button>
     </div>
   </div>
@@ -894,7 +896,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   var store = {get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
 
   function openApp(){ $('gate').classList.add('hidden'); $('app').removeAttribute('aria-hidden'); }
-  if (store.get('chagiga18') === '1') openApp(); else setTimeout(function(){ $('gate-yes').focus(); }, 50);
+  if (store.get('chagiga18') === '1') openApp(); else setTimeout(function(){ $('gate-title').focus(); }, 50);
   $('gate-yes').onclick = function(){ store.set('chagiga18','1'); openApp(); };
   $('gate-no').onclick = function(){
     $('gate-title').textContent = 'נתראה בעוד כמה שנים';
