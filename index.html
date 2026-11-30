@@ -76,16 +76,18 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 
 /* splitter */
 .split{margin:2px 0 0}
-.track{position:relative;height:58px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.track{position:relative;height:64px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .segm{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;white-space:nowrap;pointer-events:none}
 .segm:not(.first){border-inline-start:3px solid #fff}
-.segm.first{border-radius:0 20px 20px 0}
-.segm.last{border-radius:20px 0 0 20px}
-.segm.first.last{border-radius:20px}
-.handle{position:absolute;top:50%;width:32px;height:32px;margin:-16px -16px 0 0;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(38,23,58,.28);cursor:grab;padding:0;touch-action:none;z-index:2}
-.handle::before{content:"";position:absolute;inset:-12px}
-.handle::after{content:"";position:absolute;inset:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
-.track.dragging .handle{cursor:grabbing;transform:scale(1.08)}
+.segm.first{border-radius:0 22px 22px 0}
+.segm.last{border-radius:22px 0 0 22px}
+.segm.first.last{border-radius:22px}
+.handle{position:absolute;top:50%;width:42px;height:42px;margin:-21px -21px 0 0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326173A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4'/%3E%3C/svg%3E") center/26px no-repeat;border:3px solid var(--ink);box-shadow:0 3px 10px rgba(38,23,58,.35);cursor:grab;padding:0;touch-action:none;z-index:2}
+.handle::before{content:"";position:absolute;inset:-10px}
+.track.dragging .handle{cursor:grabbing;transform:scale(1.1)}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-7px)}70%{transform:translateX(7px)}}
+.track.nudge .handle{animation:nudge .9s ease-in-out .6s 2}
+@media (prefers-reduced-motion: reduce){.track.nudge .handle{animation:none}}
 .pcts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .pct{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;background:#F6F3FC;border-radius:18px;padding:10px 4px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
 .pn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:2.4em}
@@ -185,10 +187,6 @@ body{background:#F6F3FC}
 .hero h1{font-size:50px;margin:8px 0 8px}
 .hero p:not(.brand){font-size:17px;max-width:30ch}
 .hero svg{max-width:230px;margin-top:12px}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}
-.st{appearance:none;background:none;border:0;border-top:4px solid var(--line);border-radius:0;padding:10px 0 6px;font:inherit;font-weight:700;font-size:16px;color:var(--ink-soft);cursor:pointer;text-align:center;transition:color .2s,border-color .2s}
-.st:hover{color:var(--ink)}
-.st.on{border-top-color:var(--ink);color:var(--ink)}
 @keyframes slideL{from{opacity:0;transform:translateX(-26px)}}
 @keyframes slideR{from{opacity:0;transform:translateX(26px)}}
 .slide-l{animation:slideL .28s ease-out}
@@ -210,6 +208,11 @@ body{background:#F6F3FC}
 .seg.tiles[data-key="drinkers"] .ti{width:40px;height:40px}
 .seg.tiles .ti{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .next-wrap,#calc-wrap{margin-top:18px}
+#calc-wrap .btn+.btn{margin-top:10px}
+#step2>.sheet:first-child,#step1>.sheet:first-child{margin-top:14px}
+.back-circle{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
+.back-circle svg{width:44px;height:44px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(38,23,58,.12),0 4px 12px -4px rgba(38,23,58,.25);fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back-circle:hover svg{background:#EFE9FB}
 .next-wrap .btn,#calc-wrap .btn{width:100%;font-size:20px;min-height:58px;border-radius:18px}
 .next-wrap .btn.off{opacity:.4}
 #calc-wrap .gate-text{margin:0 0 12px;text-align:center;color:var(--ink-soft)}
@@ -434,8 +437,7 @@ body{background:#F6F3FC}
     <p>ספרו לנו על האירוע ועל מה שותים, וקבלו רשימת קניות מסודרת.</p>
     <svg viewBox="96 24 296 226" role="img" aria-label="כוס בירה עם קצף, כוס יין אדום ומוחיטו"><ellipse cx="244" cy="238" rx="140" ry="8" fill="#DCD4EA"/><path d="M112 96H188L180 228Q179 236 171 236H129Q121 236 120 228Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M114.5 118H185.5L178.6 226Q178 231 172 231H128Q122 231 121.4 226Z" fill="#E8962A" stroke="none"></path><path d="M108 112Q104 92 122 92Q126 78 144 84Q156 72 170 84Q190 80 192 98Q196 112 186 116Q150 124 114 118Q106 118 108 112Z" fill="#FFFFFF" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></path><path d="M112 96H188L180 228Q179 236 171 236H129Q121 236 120 228Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><g fill="#FFFFFF" fill-opacity="0.55"><circle cx="140" cy="212" r="3"></circle><circle cx="138" cy="190" r="2.5"></circle><circle cx="141" cy="170" r="2"></circle><circle cx="139" cy="152" r="1.6"></circle><circle cx="164" cy="206" r="2.6"></circle><circle cx="166" cy="182" r="2.1"></circle><circle cx="163" cy="160" r="1.7"></circle><circle cx="165" cy="140" r="1.3"></circle></g><path d="M110 98.5L109.5 117C109 128 109 138 110.5 145C111.5 151.5 119.5 151.5 119.6 145C119.8 137 118.5 127 119.5 119L121 98.5Z" fill="#FFFFFF" stroke="none"></path><path d="M109.5 117C109 128 109 138 110.5 145C111.5 151.5 119.5 151.5 119.6 145C119.8 137 118.5 127 119.5 119" fill="none" stroke="#26173A" stroke-width="2.4" stroke-linecap="round"></path><g transform="translate(-10 0)"><path d="M220 70H290Q292 140 255 150Q218 140 220 70Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M221.5 102H288.5Q285 138 255 145Q225 138 221.5 102Z" fill="#B23A62" stroke="none"></path><path d="M255 150V228" fill="none" stroke="#26173A" stroke-width="3" stroke-linecap="round"></path><ellipse cx="255" cy="232" rx="26" ry="5" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></ellipse><path d="M220 70H290Q292 140 255 150Q218 140 220 70Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><ellipse cx="255" cy="232" rx="26" ry="5" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></ellipse></g><g transform="translate(-140 0)"><path d="M500 30L478 92" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round"></path><path d="M500 30L478 92" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M445.6 96H506.4L501.2 226Q500.6 231 494 231H458Q451.4 231 450.8 226Z" fill="#E4F0C8" stroke="none"></path><path d="M478 94L464 214" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"></path><path d="M478 94L464 214" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"></path><rect x="458" y="120" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="478" y="150" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="460" y="182" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><ellipse cx="466" cy="92" transform="rotate(-25 466 92)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="486" cy="88" transform="rotate(22 486 88)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="484" cy="170" transform="rotate(30 484 170)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="470" cy="212" transform="rotate(-20 470 212)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><circle cx="446" cy="74" r="16" fill="#C9DC4E" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M446 58V90M430 74H462M434.7 62.7L457.3 85.3M457.3 62.7L434.7 85.3" fill="none" stroke="#26173A" stroke-width="1.4" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path></g></svg>
   </header>
-  <div class="view-top hidden" id="top2"><p class="brand">חגיגה</p></div>
-  <nav class="steps" id="steps" role="tablist" aria-label="שלבים"><button type="button" role="tab" class="st on" data-step="1" aria-selected="true">פרטי האירוע</button><button type="button" role="tab" class="st" data-step="2" aria-selected="false">מה שותים</button></nav>
+  <div class="view-top hidden" id="top2"><button type="button" class="back-circle" id="btn-prev-top" aria-label="לדף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>לדף הקודם</span></button><p class="brand">חגיגה</p></div>
 
   <div id="step1">
    <div class="sheet">
@@ -510,6 +512,7 @@ body{background:#F6F3FC}
    <section class="block" id="calc-wrap">
     <p class="gate-text" id="calc-text">הכול מוכן. נחשב לכם כמה לקנות מכל דבר.</p>
     <button type="button" class="btn dark" id="btn-calc">יאללה, תחשבו לי</button>
+    <button type="button" class="btn ghost" id="btn-prev">לדף הקודם</button>
    </section>
   </div>
  </div>
@@ -936,7 +939,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       var v = posRaw(e.clientX), c = cuts(), best = 0;
       for (var i=1;i<c.length;i++) if (Math.abs(c[i]-v) < Math.abs(c[best]-v)) best = i;
       var same = c.map(function(x,i){ return i; }).filter(function(i){ return c[i] === c[best]; });
-      pid = e.pointerId; track.setPointerCapture(pid); track.classList.add('dragging');
+      track.classList.remove('nudge'); pid = e.pointerId; track.setPointerCapture(pid); track.classList.add('dragging');
       if (same.length > 1){ active = null; tie = {ids:same, at:c[best]}; }
       else { active = best; tie = null; if (!e.target.classList.contains('handle')) moveTo(active, snap(v)); }
       handles[best].focus({preventScroll:true});
@@ -1535,31 +1538,26 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   $('btn-copy').addEventListener('click', saveLast); $('btn-wa').addEventListener('click', saveLast);
 
   /* ---------- views: the form, the shopping list, the feedback page ---------- */
-  var pushed = false, pushedStep = false, step = 1;
+  var pushed = false, pushedStep = false, step = 1, nudged = false;
   function setStep(n, dir){
     step = n;
     var box = $('step' + n);
     $('step1').classList.toggle('hidden', n !== 1); $('step2').classList.toggle('hidden', n !== 2);
     $('hero').classList.toggle('hidden', n !== 1); $('top2').classList.toggle('hidden', n !== 2);
-    [].slice.call(document.querySelectorAll('#steps .st')).forEach(function(el){
-      var on = +el.dataset.step === n; el.classList.toggle('on', on); el.setAttribute('aria-selected', on);
-    });
     window.scrollTo(0, 0);
     if (dir){ box.classList.remove('slide-l', 'slide-r'); void box.offsetWidth; box.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
-    if (n === 2) paintCars();
+    if (n === 2){ paintCars(); if (!nudged){ nudged = true; $('mix-split').firstChild.classList.add('nudge'); } }
   }
-  /* between the two steps: the tabs at the top, or a swipe. Step 2 needs the event details first */
-  function goStep(n){
-    if (n === step) return;
-    if (n === 2){
-      var miss = renderGate().filter(function(m){ return $('step1').contains($(m[1])); });
-      if (miss.length){ goTo(miss[0][1]); return; }
-      setStep(2, 1);
-      try { if (!pushedStep){ history.pushState({v:'s2'}, ''); pushedStep = true; } } catch(e){}
-    } else {
-      if (pushedStep){ pushedStep = false; try { history.back(); return; } catch(e){} }
-      setStep(1, -1);
-    }
+  /* between the two steps: "continue" (needs the event details first) and "previous page" */
+  function nextStep(){
+    var miss = renderGate().filter(function(m){ return $('step1').contains($(m[1])); });
+    if (miss.length){ goTo(miss[0][1]); return; }
+    setStep(2, 1);
+    try { if (!pushedStep){ history.pushState({v:'s2'}, ''); pushedStep = true; } } catch(e){}
+  }
+  function prevStep(){
+    if (pushedStep){ pushedStep = false; try { history.back(); return; } catch(e){} }
+    setStep(1, -1);
   }
   function showView(v){
     view = v;
@@ -1573,18 +1571,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     if (view === 'res'){ pushed = false; showView('form'); renderGate(); }
     else if (view === 'form' && step === 2){ pushedStep = false; setStep(1, -1); }
   });
-  $('btn-next').onclick = function(){ goStep(2); };
-  $('steps').addEventListener('click', function(e){ var t = e.target.closest('.st'); if (t) goStep(+t.dataset.step); });
-  var sx = 0, sy = 0, swipeOk = false;
-  $('view-form').addEventListener('touchstart', function(e){
-    var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
-    swipeOk = e.touches.length === 1 && !e.target.closest('.car, .track, input, button.dot');
-  }, {passive:true});
-  $('view-form').addEventListener('touchend', function(e){
-    if (!swipeOk) return; swipeOk = false;
-    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) goStep(dx > 0 ? 2 : 1);  /* the site reads right to left: step 2 is on the left */
-  }, {passive:true});
+  $('btn-next').onclick = nextStep; $('btn-prev').onclick = prevStep; $('btn-prev-top').onclick = prevStep;
   $('btn-back').onclick = goBack; $('btn-back2').onclick = goBack;
   $('btn-edit').onclick = function(){ editMode = !editMode; render(); };
   $('btn-edit2').onclick = function(){ editMode = !editMode; render(); if (editMode) $('h-res').scrollIntoView({behavior:'smooth', block:'start'}); };
