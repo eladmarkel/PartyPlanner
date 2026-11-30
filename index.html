@@ -113,6 +113,7 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 .res.cock{background:var(--cock-tint)}
 .res-head{display:flex;align-items:center;gap:12px}
 .res-head svg{width:44px;height:44px;flex:none}
+.serve{margin:10px 0 0;font-size:15px;line-height:1.5}
 .res-head h3{margin:0;font-family:var(--display);font-size:34px;font-weight:700;line-height:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
 .row .what{font-weight:700}
@@ -587,10 +588,10 @@ var ING = {
   cranberry:{name:'מיץ חמוציות',kind:'mixer',pack:1000,packName:'בקבוק 1 ליטר',packPlural:'בקבוקים של 1 ליטר'}
 };
 var COCKTAILS = [
-  {key:'margarita',name:'מרגריטה',dil:0.2,ing:{tequila:50,cointreau:30,lemon:25,syrup:7},note:{syrup:' (ניתן להחליף לסירופ אגבה לפי המתכון המקורי)', lemon:' (במקור עם ליים, שיוצא מדויק יותר)'},garnish:[{fruit:'lemon',per:8},{item:'salt'}]},
+  {key:'margarita',name:'מרגריטה',dil:0.2,ing:{tequila:50,cointreau:30,lemon:25,syrup:7},tips:['אפשר להחליף את מי הסוכר בסירופ אגבה, לפי המתכון המקורי.', 'במתכון המקורי יש ליים במקום לימון, וזה יוצא מדויק יותר.'],garnish:[{fruit:'lemon',per:8},{item:'salt'}]},
   {key:'negroni',name:'נגרוני',method:'stir',dil:0.1,ing:{gin:30,campari:30,vermouth:30},garnish:[{fruit:'orange',per:8}]},
   {key:'jasmine',name:"ג'זמין",dil:0.2,ing:{gin:45,campari:7.5,cointreau:7.5,lemon:22.5,syrup:5},garnish:[{fruit:'lemon',per:5,peel:true}]},
-  {key:'mojito',name:'מוחיטו',method:'build',dil:0.2,ing:{rum:60,lemon:30,syrup:25},note:{lemon:' (במקור עם ליים, שיוצא מדויק יותר)'},herb:'נענע',garnish:[{fruit:'lemon',per:8}]},
+  {key:'mojito',name:'מוחיטו',method:'build',dil:0.2,ing:{rum:60,lemon:30,syrup:25},tips:['במתכון המקורי יש ליים במקום לימון, וזה יוצא מדויק יותר.'],herb:'נענע',garnish:[{fruit:'lemon',per:8}]},
   {key:'basil',name:'בזיל סמאש',dil:0.2,ing:{gin:60,lemon:30,syrup:20},herb:'בזיליקום',garnish:[]}
 ];
 /* Highballs: 60 ml spirit + 240 ml mixer (1:4) in a glass full of ice */
@@ -687,7 +688,7 @@ function makeBatch(key, glasses, pitchers){
   var c = cocktailByKey(key), p = Math.max(1, pitchers || 1), g = Math.ceil(glasses / p - EPS), lines = [], sum = 0; /* a split pitcher holds a whole number of glasses (rounded up) */
   Object.keys(c.ing).forEach(function(k){
     var ml = glasses > 0 ? ceil5(c.ing[k] * g) : 0;
-    lines.push({key:k, ml:ml, total:ml * p, note:(c.note && c.note[k]) || ''}); sum += ml;
+    lines.push({key:k, ml:ml, total:ml * p}); sum += ml;
   });
   var water = glasses > 0 ? ceil5(sum * c.dil) : 0;
   return {kind:'batch', key:key, name:c.name, glasses:glasses, pitchers:p, lines:lines, liquid:sum, water:water, dilPct:Math.round(c.dil*100),
@@ -1196,15 +1197,15 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   }
   function shakeBlock(b, ed){
     var c = cocktailByKey(b.key), h = '';
-    h += '<div class="res cock"><div class="res-head"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#g-'+b.key+'"/></svg><h3>'+b.name+(c.method ? ', כל כוס בנפרד' : ' בשייקר')+'</h3></div>';
+    h += '<div class="res cock"><div class="res-head"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#g-'+b.key+'"/></svg><h3>'+b.name+(c.method ? ', כל כוס בנפרד' : ' בשייקר')+'</h3></div>'+serveLine(GARNISH_TEXT[b.key], '');
     h += '<div class="row"><div class="what">כמה כוסות'+(userEdits['cock:'+b.key]?'<span class="edited">נערך</span>':'')+'</div>'+stepper('cock:'+b.key, b.glasses, b.glasses === 1 ? 'כוס' : 'כוסות', 'כוסות '+b.name, 1)+'</div>';
     h += '<div class="note rec"><button type="button" class="btn link inline" data-shake="'+b.key+'" data-off="1">לחזור להכנה בקנקן</button></div>';
     h += '<table class="recipe"><tbody><tr class="water"><td colspan="2">המתכון לכוס אחת</td></tr>';
-    Object.keys(c.ing).forEach(function(k){ h += '<tr><td>'+ING[k].name+(c.note && c.note[k] ? '<small style="display:block;color:var(--ink-soft)">'+c.note[k].trim()+'</small>' : '')+'</td><td>'+c.ing[k]+' מ"ל</td></tr>'; });
+    Object.keys(c.ing).forEach(function(k){ h += '<tr><td>'+ING[k].name+citrusSmall(b, k)+'</td><td>'+c.ing[k]+' מ"ל</td></tr>'; });
     if (b.herb) h += '<tr><td>'+b.herb+'</td><td>כמה עלים</td></tr>';
     h += '</tbody></table>';
-    h += '<div class="note"><b>הכנה:</b> '+glassMethod(c, b.herb)+garnishText(b)+'</div>';
-    h += citrusNote(b);
+    h += '<div class="note"><b>הכנה:</b> '+glassMethod(c, b.herb)+'</div>';
+    h += tipBoxes(c);
     return h + '</div>';
   }
   /* change the wine total; a bottle added goes to the type with the fewest, a bottle removed comes from the type with the most */
@@ -1310,7 +1311,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
           var ed = overrides.cock && overrides.cock[b.key] != null;
           var multi = b.pitchers > 1;
           if (b.shake){ h += shakeBlock(b, ed); return; }
-          h += '<div class="res cock"><div class="res-head"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#g-'+b.key+'"/></svg><h3>'+b.name+' לקנקן</h3></div>';
+          h += '<div class="res cock"><div class="res-head"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#g-'+b.key+'"/></svg><h3>'+b.name+' לקנקן</h3></div>'+serveLine(GARNISH_TEXT[b.key], 'ממליצים להגיש עם הרבה קרח בקנקן וקרח בכוס.');
           h += '<div class="row"><div class="what">כמה מכינים בסך הכול'+(userEdits['cock:'+b.key]?'<span class="edited">נערך</span>':'')+'</div>'+stepperVol(b)+'</div>';
           if (b.suggestGlasses && !(askOne && b.small)) h += '<div class="note rec">ההמלצה שלנו: באירוע של '+state.guests+' אורחים קנקן על השולחן מושך גם את מי ששותה בירה או יין, ונגמר מהר. שווה להגדיל אותו קצת.<span class="note-actions"><button type="button" class="btn link inline" data-batchgrow="'+b.key+'" data-n="'+b.suggestGlasses+'">להגדיל ל-'+fmt(b.suggestTotal)+'</button></span></div>';
           else if (grown[b.key] != null && overrides.cock && overrides.cock[b.key] != null) h += '<div class="note rec">הגדלתם את הקנקן לפי ההמלצה. <button type="button" class="btn link inline" data-ungrow="'+b.key+'">לחזור לכמות המקורית</button></div>';
@@ -1319,17 +1320,16 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
           if (b.canSplit && multi) h += '<div class="row"><div class="what">לכמה קנקנים לחלק?<small>'+b.pitchers+' קנקנים של '+fmt(b.perPitcher)+' כל אחד</small></div>'+stepper('pit:'+b.key, b.pitchers, 'קנקנים', 'קנקנים', 1, b.maxPitchers, true)+'</div>'; 
           else if (b.canSplit) h += '<div class="note rec">המתכון לקנקן אחד של '+fmt(b.perPitcher)+'. אם אין קנקן כזה גדול בבית, אפשר לחלק את הכמות לכמה קנקנים. <button type="button" class="btn link inline" data-step="pit:'+b.key+'" data-d="1">לחלק לכמה קנקנים</button></div>';
           h += '<table class="recipe"><tbody>' + (multi ? '<tr class="water"><td colspan="2">המתכון לקנקן אחד. מכינים '+b.pitchers+' כאלה.</td></tr>' : '');
-          b.lines.forEach(function(l){ h += '<tr><td>'+ING[l.key].name+(l.note ? '<small style="display:block;color:var(--ink-soft)">'+l.note.trim()+'</small>' : '')+'</td><td>'+l.ml+' מ"ל</td></tr>'; });
+          b.lines.forEach(function(l){ h += '<tr><td>'+ING[l.key].name+citrusSmall(b, l.key)+'</td><td>'+l.ml+' מ"ל</td></tr>'; });
           if (b.herb) h += '<tr><td>'+b.herb+'</td><td>לפי הטעם</td></tr>';
           h += '<tr class="water"><td>מים (דילול '+b.dilPct+'%)</td><td>'+b.water+' מ"ל</td></tr>';
           h += '<tr class="total"><td>סך הכול '+(multi ? 'בכל קנקן' : 'בקנקן')+'</td><td>'+fmt(b.perPitcher)+'</td></tr></tbody></table>';
           if (b.herb) h += '<div class="note"><b>טיפ:</b> כדי "לפתוח" את טעמי ה'+b.herb+', כותשים '+(b.herb === 'בזיליקום' ? 'אותו' : 'אותה')+' בתחתית הקנקן יחד עם מי הסוכר, ורק אז מוסיפים את שאר המרכיבים.</div>';
-          h += '<div class="note"><b>הגשה:</b> ממלאים את הקנקן בהרבה קרח, ומגישים בכוסות עם קרח.'+garnishText(b)+'</div>';
-          h += citrusNote(b);
+          h += tipBoxes(cocktailByKey(b.key));
           h += '</div>';
         });
         r.mixes.forEach(function(x){
-          h += '<div class="res cock"><div class="res-head">'+mixGlass(mixOf(x.key), mixerByKey(x.key), '').replace('<svg ', '<svg aria-hidden="true" ')+'<h3>'+x.name+'</h3></div>';
+          h += '<div class="res cock"><div class="res-head">'+mixGlass(mixOf(x.key), mixerByKey(x.key), '').replace('<svg ', '<svg aria-hidden="true" ')+'<h3>'+x.name+'</h3></div>'+serveLine(x.garnishText, '<b>הגשה:</b> '+(x.serve || 'כוס מלאה קרח, קודם האלכוהול ואחריו '+x.parts.slice(1).map(function(p){ return ING[p.key].name; }).join(' ו')+'.'));
           h += '<div class="row"><div class="what">כמה כוסות'+(userEdits['cock:'+x.key]?'<span class="edited">נערך</span>':'')+'</div>'+stepper('cock:'+x.key, x.glasses, 'כוסות', 'כוסות '+x.name, 1)+'</div>';
           h += '<table class="recipe"><tbody>';
           x.lines.forEach(function(l){
@@ -1337,8 +1337,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
             h += '<tr><td>'+ing.name+'</td><td>'+(ing.kind === 'spirit' ? bottlesLabel(pickBottles(l.total, BOTTLES[l.key])) : mixerPack(l.key, l.total))+'</td></tr>';
           });
           h += '<tr class="total per"><td>בכל כוס</td><td>'+x.parts.map(function(p){ return p.ml+' מ"ל '+ING[p.key].name; }).join('<br>+ ')+'</td></tr></tbody></table>';
-          var mxNames = x.parts.slice(1).map(function(p){ return ING[p.key].name; }).join(' ו');
-          h += '<div class="note"><b>הגשה:</b> '+(x.serve || 'כוס מלאה קרח, קודם האלכוהול ואחריו '+mxNames+'.')+(x.garnishText ? '<br><b>קישוט:</b> '+x.garnishText+'.' : '')+'</div></div>';
+          h += '</div>';
         });
       }
     }
@@ -1350,13 +1349,19 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     /* own domain (not framed inside claude.ai): the WhatsApp button opens straight away, and copying becomes the second option */
     if (!FRAMED){ $('btn-wa').classList.remove('hidden'); $('btn-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(txt); $('btn-copy').className = 'btn ghost'; }
   }
-  /* lemons for this cocktail's juice, inside its card */
-  function citrusNote(b){
-    var l = b.lines.filter(function(x){ return ING[x.key].kind === 'citrus' && x.total > 0; })[0]; if (!l) return '';
-    var ing = ING[l.key], n = ceil(l.total / ing.perFruit);
-    return '<div class="note">ל-'+l.total+' מ"ל '+ing.name+' צריך בערך '+n+' '+ing.fruit+'. ' +
-      (l.total >= 1000 ? 'בכמות כזאת הכי פשוט לקנות מיץ לימון משומר או סחוט מוכן. כמובן שמיץ טרי תמיד יוצא טעים יותר.' : 'אפשר לחסוך את הסחיטה ולקנות מיץ לימון משומר, אבל מיץ טרי תמיד יוצא טעים יותר.') + '</div>';
+  /* the lemon count sits in small print under the juice line of the recipe */
+  function citrusSmall(b, key){
+    var ing = ING[key], l = b.lines.filter(function(x){ return x.key === key; })[0];
+    if (!l || ing.kind !== 'citrus' || !(l.total > 0)) return '';
+    return '<small style="display:block;color:var(--ink-soft)">ל-'+l.total+' מ"ל '+ing.name+' צריך בערך '+ceil(l.total / ing.perFruit)+' '+ing.fruit+'.</small>';
   }
+  /* under the title: the garnish, and how to serve */
+  function serveLine(garnish, tail){
+    var parts = []; if (garnish) parts.push('<b>קישוט:</b> '+garnish+'.'); if (tail) parts.push(tail);
+    return parts.length ? '<p class="serve">'+parts.join('<br>')+'</p>' : '';
+  }
+  /* tips from the recipe's own data, in the highlighted box below it */
+  function tipBoxes(c){ return (c.tips || []).map(function(t){ return '<div class="note"><b>טיפ:</b> '+t+'</div>'; }).join(''); }
   function bottleLabel(b){ return (b.n === 1 ? 'בקבוק ' : b.n + ' בקבוקים של ') + sizeLabel(b.size); }
   /* one line per drink, whatever the sizes: "בקבוק 1 ליטר + בקבוק 700 מ"ל", "3 בקבוקים של 700 מ"ל" (bigger bottle first) */
   function bottlesLabel(list){ return list.slice().sort(function(a, b){ return b.size - a.size; }).map(bottleLabel).join(' + '); }
@@ -1364,7 +1369,6 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function bottleCount(n){ return n === 1 ? 'בקבוק אחד' : n + ' בקבוקים'; }
   var GARNISH_TEXT = {margarita:'פרוסת לימון ושפת מלח', negroni:'קליפת תפוז', jasmine:'קליפת לימון', mojito:'ענף נענע ופלח לימון', basil:'עלה בזיליקום',
                       gt:'פרוסת ליים', arak:'פלח לימון וענף נענע', campari_oj:'פרוסת תפוז', vrb:''};
-  function garnishText(it){ var g = GARNISH_TEXT[it.key]; return g ? '<br><b>קישוט:</b> ' + g + '.' : ''; }
   function stepperVol(b){
     if (!editMode) return '<span class="qty" style="font-size:30px">'+fmt(b.total)+'</span>';
     var label = 'גודל קנקן ה'+b.name;
