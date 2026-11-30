@@ -54,6 +54,7 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 .field{background:var(--surface);border-radius:20px;padding:16px 18px;margin-bottom:10px;border:1.5px solid var(--line)}
 .field-label{font-weight:700;margin:0 0 10px;display:block}
 .hint{color:var(--ink-soft);font-size:15px;margin:8px 0 0}
+#party-hint{white-space:pre-line}
 
 .stepper{display:flex;align-items:center;gap:14px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--surface);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none}
@@ -82,11 +83,11 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 .segm.first{border-radius:0 22px 22px 0}
 .segm.last{border-radius:22px 0 0 22px}
 .segm.first.last{border-radius:22px}
-.handle{position:absolute;top:50%;width:42px;height:42px;margin:-21px -21px 0 0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326173A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4'/%3E%3C/svg%3E") center/26px no-repeat;border:3px solid var(--ink);box-shadow:0 3px 10px rgba(38,23,58,.35);cursor:grab;padding:0;touch-action:none;z-index:2}
+.handle{position:absolute;top:50%;width:20px;height:44px;margin:-22px -10px 0 0;border-radius:8px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 10px rgba(38,23,58,.35);cursor:grab;padding:0;touch-action:none;z-index:2}
 .handle::before{content:"";position:absolute;inset:-10px}
 .track.dragging .handle{cursor:grabbing;transform:scale(1.1)}
-@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-7px)}70%{transform:translateX(7px)}}
-.track.nudge .handle{animation:nudge .9s ease-in-out .6s 2}
+@keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+.track.nudge .handle{animation:nudge .7s ease-in-out .4s 1}
 @media (prefers-reduced-motion: reduce){.track.nudge .handle{animation:none}}
 .pcts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .pct{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;background:#F6F3FC;border-radius:18px;padding:10px 4px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
@@ -242,9 +243,7 @@ body{background:#F6F3FC}
 .card.sel .mixopt button[aria-pressed="true"]{background:#fff}
 .card .pick{margin-top:auto;width:100%;border:2px solid var(--ink);background:#fff;border-radius:16px;min-height:46px;font-weight:700;font-size:17px;cursor:pointer}
 .card.sel .pick{background:var(--ink);color:#fff}
-.car-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-.car-btn{width:40px;height:40px;border-radius:50%;border:0;background:#F0EBFA;font-size:24px;line-height:1;cursor:pointer;flex:none}
-.car-btn:hover{background:#E6DFF6}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
 .dots{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
 .dot{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:#D9D0EC;cursor:pointer;transition:width .2s,background-color .2s;position:relative}
 .dot::before{content:"";position:absolute;inset:-9px -4px}
@@ -466,7 +465,7 @@ body{background:#F6F3FC}
       </div>
     </div>
     <div class="field">
-      <span class="field-label" id="lbl-hours">כמה שעות האירוע?</span>
+      <span class="field-label" id="lbl-hours">כמה שעות?</span>
       <div class="seg tiles" role="group" aria-labelledby="lbl-hours" data-key="hours">
         <button type="button" data-v="2" aria-label="שעתיים">2</button>
         <button type="button" data-v="3" aria-label="3 שעות">3</button>
@@ -475,11 +474,11 @@ body{background:#F6F3FC}
       </div>
     </div>
     <div class="field">
-      <span class="field-label" id="lbl-drink">כמה החבר'ה שותים, בממוצע?</span>
+      <span class="field-label" id="lbl-drink">כמה שותים?</span>
       <div class="seg tiles" role="group" aria-labelledby="lbl-drink" data-key="drinkers">
         <button type="button" data-v="1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.61 15H17.39L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.41 12.8H17.59L17.39 15H6.61Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>קצת</span></button>
         <button type="button" data-v="2"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.24 11H17.76L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.04 8.8H17.96L17.76 11H6.24Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>בינוני</span></button>
-        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.92 7.5H18.08L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M5.71 5.3H18.29L18.08 7.5H5.92Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>הרבה</span></button>
+        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3H18.5L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>הרבה</span></button>
       </div>
     </div>
    </div>
@@ -498,14 +497,14 @@ body{background:#F6F3FC}
     </div>
     <div class="field" id="cock-field">
       <div class="car-block" id="cock-block">
-        <div class="car-head"><span class="field-label" id="cock-lbl">קנקן קוקטייל מוכן</span><span class="car-count" id="cock-count"></span></div>
+        <div class="car-head"><span class="field-label" id="cock-lbl">קנקן קוקטייל</span><span class="car-count" id="cock-count"></span></div>
         <div class="car" id="cock-car" role="group" aria-labelledby="cock-lbl" tabindex="0"></div>
-        <div class="car-nav"><button type="button" class="car-btn" data-car="cock" data-dir="-1" aria-label="הקודם">&#8250;</button><div class="dots" id="cock-dots"></div><button type="button" class="car-btn" data-car="cock" data-dir="1" aria-label="הבא">&#8249;</button></div>
+        <div class="car-nav"><div class="dots" id="cock-dots"></div></div>
       </div>
       <div class="car-block" id="mix-block">
         <div class="car-head"><span class="field-label" id="mix-lbl">ערבוב בכוס</span><span class="car-count" id="mix-count"></span></div>
         <div class="car" id="mix-car" role="group" aria-labelledby="mix-lbl" tabindex="0"></div>
-        <div class="car-nav"><button type="button" class="car-btn" data-car="mix" data-dir="-1" aria-label="הקודם">&#8250;</button><div class="dots" id="mix-dots"></div><button type="button" class="car-btn" data-car="mix" data-dir="1" aria-label="הבא">&#8249;</button></div>
+        <div class="car-nav"><div class="dots" id="mix-dots"></div></div>
       </div>
     </div>
    </div>
@@ -537,7 +536,7 @@ body{background:#F6F3FC}
  </section>
 
   <footer>
-    <p class="fb-link"><a id="fb-link" href="#" target="_blank" rel="noopener">⭐ היה לכם אירוע? ספרו לנו איך היה</a></p>
+    <p class="fb-link hidden" id="fb-wrap"><a id="fb-link" href="#" target="_blank" rel="noopener">⭐ היה לכם אירוע? ספרו לנו איך היה</a></p>
     <p>שתו באחריות. מי שנוהג – לא שותה.</p>
   </footer>
 </main>
@@ -633,7 +632,7 @@ function mixChoice(m, opts){
   return o || m.options[0];
 }
 var FRUIT = {lime:{name:'ליימים'}, lemon:{name:'לימונים'}, orange:{name:'תפוזים'}};
-var GARNISH_ITEM = {salt:'מלח גס לשפת הכוס', mint:'נענע לקישוט', cucumber:"מלפפון או נענע לג'ין (לא חובה)"};
+var GARNISH_ITEM = {salt:'מלח לשפת הכוס', mint:'נענע לקישוט', cucumber:"מלפפון או נענע לג'ין (לא חובה)"};
 var ICE = {perCocktailGlass:0.15, perMixGlass:0.2, perPitcher:1, margin:1.2, bagKg:2};
 function mixerByKey(k){ for (var i=0;i<MIXERS.length;i++) if (MIXERS[i].key===k) return MIXERS[i]; return null; }
 /* Don't buy another bottle for 1-2 glasses: if dropping up to 2 glasses means one bottle less, drop them.
@@ -883,17 +882,17 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   var MENU = {
     margarita:{menu:'טקילה, קואנטרו, לימון, סוכר', tags:['חמוץ','מתוק','רענן'], flavor:'חמוץ-מתוק ורענן. ההדרים מובילים, הטקילה מורגשת, ושפת המלח מאזנת.'},
     negroni:{menu:"ג'ין, קמפרי, ורמוט אדום", tags:['מר','מתוק','עשיר'], flavor:'מר-מתוק ועשיר, עם ניחוח תפוז ונגיעה צמחית. קלאסיקה.'},
-    jasmine:{menu:"ג'ין, קמפרי, קואנטרו, לימון טרי", tags:['חמוץ','מריר','רענן'], flavor:'חמוץ ומרענן עם מרירות עדינה. מזכיר אשכולית ורודה.'},
+    jasmine:{menu:"ג'ין, קמפרי, קואנטרו, לימון", tags:['חמוץ','מריר','רענן'], flavor:'חמוץ ומרענן עם מרירות עדינה. מזכיר אשכולית ורודה.'},
     mojito:{menu:'רום לבן, לימון, נענע, סוכר', tags:['רענן','מתוק','חמוץ'], flavor:'קליל ומתוק-חמוץ, עם נענע בולטת. מושלם לצהריים חמים.'},
-    basil:{menu:"ג'ין, לימון טרי, בזיליקום, סוכר", tags:['עשבוני','חמוץ','רענן'], flavor:'ירוק ועשבוני, חמוץ-מתוק ומרענן. הבזיליקום נותן ארומה מיוחדת.'},
+    basil:{menu:"ג'ין, לימון, בזיליקום, סוכר", tags:['עשבוני','חמוץ','רענן'], flavor:'ירוק ועשבוני, חמוץ-מתוק ומרענן. הבזיליקום נותן ארומה מיוחדת.'},
     gt:{menu:"ג'ין, טוניק, ליים", tags:['מריר','רענן','מוגז'], flavor:'יבש ומריר-רענן, עם בועות ונגיעת הדרים. הערבוב הכי קלאסי שיש.'},
     arak:{menu:'ערק, לימונדה, נענע', tags:['אניס','רענן','מתוק'], flavor:'אניס מרענן, קלאסיקה ישראלית של קיץ.'},
     campari_oj:{menu:'קמפרי, מיץ תפוזים', tags:['מר','מתוק','פירותי'], flavor:'מר-מתוק ופירותי, אדום-כתום ויפה. קליל יחסית.'},
     vrb:{menu:'וודקה, רד בול', tags:['מתוק','מוגז','אנרגטי'], flavor:'מתוק ומוגז. נותן לך כנפיים...'}
   };
   var PARTY_HINT = [
-    'אנשים באים לשתות, אבל לא להשתכר בטירוף. מתאים יותר למפגשים באמצע השבוע, או למפגשים שהאלכוהול הוא לא האירוע המרכזי.',
-    'אנשים באים לשתות, והאלכוהול הוא לגמרי האירוע המרכזי. לא חייבת להיות מסיבה קלאסית, מתאים גם פשוט לערב אגדי עם החבר\'ה.'
+    'אנשים באים לשתות, אבל לא להשתכר בטירוף.\nמתאים למפגשים שהאלכוהול הוא לא האירוע המרכזי.',
+    'אנשים באים לשתות, והאלכוהול הוא האירוע המרכזי.\nלא חייבת להיות מסיבה קלאסית, העיקר שעושים שמח.'
   ];
   var state = {guests:10, party:null, noon:null, hours:null, drinkers:null, mix:[40,30,30], wineTypes:[], wineMix:[], cocktails:[], cockMix:[], pitchers:{}, shake:{}, mixOpts:{}};
   var overrides = {}, editMode = false, view = 'form', userEdits = {}, grown = {};  /* userEdits: what the guest changed by hand (plus/minus, typed numbers) -> "נערך" */
@@ -964,7 +963,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       inp.setAttribute('aria-label', 'אחוז ' + s.label);
       inp.addEventListener('change', function(){ setValue(i, inp.value); });
       inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ inp.blur(); } });
-      var pv = document.createElement('span'); pv.className = 'pv'; pv.appendChild(inp); pv.appendChild(document.createTextNode('%')); lab.appendChild(pv);
+      var pv = document.createElement('span'); pv.className = 'pv'; pv.appendChild(document.createTextNode('%')); pv.appendChild(inp); lab.appendChild(pv);
       row.appendChild(lab); return inp;
     });
     el.appendChild(track); el.appendChild(row);
@@ -1143,7 +1142,6 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var pend = false;
     $(id + '-car').addEventListener('scroll', function(){ if (pend) return; pend = true; requestAnimationFrame(function(){ pend = false; paintDots(id); }); });
   });
-  document.querySelectorAll('.car-btn').forEach(function(b){ b.onclick = function(){ var id = b.dataset.car; goCard(id, curIndex(id) + +b.dataset.dir); }; });
   document.querySelectorAll('.dots').forEach(function(d){ d.addEventListener('click', function(e){ var x = e.target.closest('.dot'); if (x) goCard(x.dataset.car, +x.dataset.i); }); });
 
   function afterPick(){ state.cockMix = evenSplit(state.cocktails.length); state.keepMulti = false; paintCars(); changed(); }
@@ -1172,7 +1170,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       if (on) changed();
       return;
     }
-    var pk = e.target.closest('.pick'); if (pk) toggleItem(pk.dataset.c);
+    var cd = e.target.closest('.card'); if (cd) toggleItem(cd.dataset.k);
   });
 
   document.querySelectorAll('.seg').forEach(function(seg){
@@ -1256,7 +1254,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var missing = missingAnswers(), t = $('calc-text');
     t.classList.toggle('miss', missing.length > 0);
     $('btn-calc').classList.toggle('hidden', missing.length > 0);
-    t.innerHTML = missing.length ? 'כדי לחשב, חסר עוד: ' + missing.map(function(m){ return '<button type="button" class="btn link inline" data-goto="' + m[1] + '">' + m[0] + '</button>'; }).join(', ') + '.'
+    t.innerHTML = missing.length ? 'כדי לחשב חסר:<br>' + missing.map(function(m){ return '<button type="button" class="btn link inline" data-goto="' + m[1] + '">' + m[0] + '</button>'; }).join('<br>')
                                  : 'הכול מוכן. נחשב לכם כמה לקנות מכל דבר.';
     t.style.marginBottom = missing.length ? '0' : '';
     $('btn-next').classList.toggle('off', missing.some(function(m){ return $('step1').contains($(m[1])); }));
@@ -1324,7 +1322,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
           h += '<div class="res cock"><div class="res-head"><svg aria-hidden="true"><use href="#ic-cock"/></svg><h3>'+b.name+' לקנקן</h3></div>';
           h += '<div class="row"><div class="what">כמה מכינים בסך הכול'+(userEdits['cock:'+b.key]?'<span class="edited">נערך</span>':'')+'</div>'+stepperVol(b)+'</div>';
           if (b.suggestGlasses && !(askOne && b.small)) h += '<div class="note rec">ההמלצה שלנו: באירוע של '+state.guests+' אורחים קנקן על השולחן מושך גם את מי ששותה בירה או יין, ונגמר מהר. שווה להגדיל אותו קצת.<span class="note-actions"><button type="button" class="btn link inline" data-batchgrow="'+b.key+'" data-n="'+b.suggestGlasses+'">להגדיל ל-'+fmt(b.suggestTotal)+'</button></span></div>';
-          else if (grown[b.key] != null && overrides.cock && overrides.cock[b.key] != null) h += '<div class="note rec">הגדלתם את הקנקן לפי ההמלצה. <button type="button" class="btn link inline" data-ungrow="'+b.key+'">לחזור לכמות המקורית ('+grown[b.key]+' '+(grown[b.key] === 1 ? 'כוס' : 'כוסות')+')</button></div>';
+          else if (grown[b.key] != null && overrides.cock && overrides.cock[b.key] != null) h += '<div class="note rec">הגדלתם את הקנקן לפי ההמלצה. <button type="button" class="btn link inline" data-ungrow="'+b.key+'">לחזור לכמות המקורית</button></div>';
           else if (b.small && !askOne) h += '<div class="note rec">ההמלצה שלנו: בכמות כזאת, המחושבת לפי היחסים שביקשת ולפרטי האירוע, קנקן לא ממש שווה את המאמץ… עדיף להכין כל כוס בנפרד. אם בכל זאת רוצים קנקן, אפשר להגדיל אותו.<span class="note-actions"><button type="button" class="btn link inline" data-shake="'+b.key+'">להכין כל כוס בנפרד</button><button type="button" class="btn link inline" data-batchgrow="'+b.key+'">להגדיל לקנקן</button></span></div>';
           /* default: one pitcher, however big. Over 1.5 L the guest may split it to fit the pitchers they have at home */
           if (b.canSplit && multi) h += '<div class="row"><div class="what">לכמה קנקנים לחלק?<small>'+b.pitchers+' קנקנים של '+fmt(b.perPitcher)+' כל אחד</small></div>'+stepper('pit:'+b.key, b.pitchers, 'קנקנים', 'קנקנים', 1, b.maxPitchers, true)+'</div>'+(b.pitchers >= b.maxPitchers ? '<p class="hint" style="margin-top:6px">אי אפשר לחלק ליותר קנקנים: כל קנקן צריך לפחות '+MIN_BATCH_GLASSES+' כוסות.</p>' : '');
@@ -1373,7 +1371,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function bottlesLabel(list){ return list.slice().sort(function(a, b){ return b.size - a.size; }).map(bottleLabel).join(' + '); }
   function sixCount(n){ return n === 1 ? 'שישייה אחת' : n + ' שישיות'; }
   function bottleCount(n){ return n === 1 ? 'בקבוק אחד' : n + ' בקבוקים'; }
-  var GARNISH_TEXT = {margarita:'פרוסת לימון ושפת מלח גס', negroni:'קליפת תפוז', jasmine:'קליפת לימון', mojito:'ענף נענע ופלח לימון', basil:'עלה בזיליקום',
+  var GARNISH_TEXT = {margarita:'פרוסת לימון ושפת מלח', negroni:'קליפת תפוז', jasmine:'קליפת לימון', mojito:'ענף נענע ופלח לימון', basil:'עלה בזיליקום',
                       gt:'פרוסת ליים', arak:'פלח לימון וענף נענע', campari_oj:'פרוסת תפוז', vrb:''};
   function garnishText(it){ var g = GARNISH_TEXT[it.key]; return g ? '<br><b>קישוט:</b> ' + g + '.' : ''; }
   function stepperVol(b){
@@ -1455,7 +1453,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function shareText(r){
     var hrs = {2:'שעתיים', 3:'3 שעות', 4:'4 שעות', 5:'5 שעות ומעלה'}[state.hours];
     var t = state.party ? ['🎉🎊 *יאללה, מסיבה!* 🎊🎉'] : ['🥂✨ *יאללה, מפגש חברים!* ✨🥂'];
-    t.push('👥 ' + state.guests + ' אורחים, ' + (state.noon ? '☀️ צהריים' : '🌙 ערב') + ', ' + hrs, '', '🛒 *מה קונים*');
+    t.push('👥 ' + state.guests + ' אורחים, ' + (state.noon ? '☀️ צהריים' : '🌙 ערב'), '', '🛒 *מה קונים*');
     if (state.mix[0] > 0 && r.six > 0) t.push('🍺 בירה: ' + sixCount(r.six) + ' (' + (r.six*6) + ' בקבוקים)');
     if (state.mix[1] > 0 && r.wineTotal > 0){
       r.wineSplit.filter(function(w){ return w.n > 0; }).forEach(function(w){ t.push((WINE_EMOJI[w.key] || '🍷') + ' ' + (w.name ? 'יין ' + w.name : 'יין') + ': ' + bottleCount(w.n)); });
@@ -1563,6 +1561,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     view = v;
     $('view-form').classList.toggle('hidden', v !== 'form');
     $('view-res').classList.toggle('hidden', v !== 'res');
+    $('fb-wrap').classList.toggle('hidden', v !== 'res');
     window.scrollTo(0, 0);
     if (v === 'form' && step === 2) paintCars();
   }
