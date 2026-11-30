@@ -1,7 +1,7 @@
 /* חגיגה – works offline after the first visit.
    The page itself: network first (so updates arrive right away), the saved copy when offline.
    Icons, fonts and the rest: from the saved copy first. Bump VERSION to drop old copies. */
-var VERSION = 'chagiga-v2';
+var VERSION = 'chagiga-v3';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og-image.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); }));
