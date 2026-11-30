@@ -85,7 +85,8 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 .segm.first.last{border-radius:22px}
 .handle{position:absolute;top:50%;width:20px;height:44px;margin:-22px -10px 0 0;border-radius:8px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 10px rgba(38,23,58,.35);cursor:grab;padding:0;touch-action:none;z-index:2}
 .handle::before{content:"";position:absolute;inset:-10px}
-.track.dragging .handle{cursor:grabbing;transform:scale(1.1)}
+.handle{transition:transform .12s}
+.handle.active{cursor:grabbing;transform:scale(1.15)}
 @keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
 .track.nudge .handle{animation:nudge .7s ease-in-out .4s 1}
 @media (prefers-reduced-motion: reduce){.track.nudge .handle{animation:none}}
@@ -478,7 +479,7 @@ body{background:#F6F3FC}
       <div class="seg tiles" role="group" aria-labelledby="lbl-drink" data-key="drinkers">
         <button type="button" data-v="1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.61 15H17.39L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.41 12.8H17.59L17.39 15H6.61Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>קצת</span></button>
         <button type="button" data-v="2"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.24 11H17.76L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M6.04 8.8H17.96L17.76 11H6.24Z" fill="#FFF7E6" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>בינוני</span></button>
-        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3H18.5L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>הרבה</span></button>
+        <button type="button" data-v="3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.65 4.8H18.35L17 19.2H7Z" fill="#E8962A" stroke="none"/><path d="M5.5 3h13l-1.5 16.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z" fill="none" stroke="#26173A"/></svg><span>הרבה</span></button>
       </div>
     </div>
    </div>
@@ -940,7 +941,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       var same = c.map(function(x,i){ return i; }).filter(function(i){ return c[i] === c[best]; });
       track.classList.remove('nudge'); pid = e.pointerId; track.setPointerCapture(pid); track.classList.add('dragging');
       if (same.length > 1){ active = null; tie = {ids:same, at:c[best]}; }
-      else { active = best; tie = null; if (!e.target.classList.contains('handle')) moveTo(active, snap(v)); }
+      else { active = best; tie = null; mark(best); if (!e.target.classList.contains('handle')) moveTo(active, snap(v)); }
       handles[best].focus({preventScroll:true});
     });
     track.addEventListener('pointermove', function(e){
@@ -948,11 +949,12 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       var v = posRaw(e.clientX);
       if (active === null && tie){
         if (Math.abs(v - tie.at) < 1) return;
-        active = v < tie.at ? tie.ids[0] : tie.ids[tie.ids.length-1]; tie = null;
+        active = v < tie.at ? tie.ids[0] : tie.ids[tie.ids.length-1]; tie = null; mark(active); mark(active);
       }
       if (active !== null) moveTo(active, snap(v));
     });
-    function end(){ active = null; tie = null; pid = null; track.classList.remove('dragging'); }
+    function mark(i){ handles.forEach(function(h, k){ h.classList.toggle('active', k === i); }); }
+    function end(){ active = null; tie = null; pid = null; track.classList.remove('dragging'); mark(-1); }
     track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
 
     var row = document.createElement('div'); row.className = 'pcts';
