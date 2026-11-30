@@ -1183,13 +1183,13 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var c = cocktailByKey(b.key), h = '';
     h += '<div class="res cock"><div class="res-head"><svg aria-hidden="true"><use href="#ic-cock"/></svg><h3>'+b.name+(c.method ? ', כל כוס בנפרד' : ' בשייקר')+'</h3></div>';
     h += '<div class="row"><div class="what">כמה כוסות'+(userEdits['cock:'+b.key]?'<span class="edited">נערך</span>':'')+'</div>'+stepper('cock:'+b.key, b.glasses, b.glasses === 1 ? 'כוס' : 'כוסות', 'כוסות '+b.name, 1)+'</div>';
+    h += '<div class="note rec"><button type="button" class="btn link inline" data-shake="'+b.key+'" data-off="1">לחזור להכנה בקנקן</button></div>';
     h += '<table class="recipe"><tbody><tr class="water"><td colspan="2">המתכון לכוס אחת</td></tr>';
     Object.keys(c.ing).forEach(function(k){ h += '<tr><td>'+ING[k].name+(c.note && c.note[k] ? '<small style="display:block;color:var(--ink-soft)">'+c.note[k].trim()+'</small>' : '')+'</td><td>'+c.ing[k]+' מ"ל</td></tr>'; });
     if (b.herb) h += '<tr><td>'+b.herb+'</td><td>כמה עלים</td></tr>';
     h += '</tbody></table>';
     h += '<div class="note"><b>הכנה:</b> '+glassMethod(c, b.herb)+garnishText(b)+'</div>';
     h += citrusNote(b);
-    h += '<div class="note"><button type="button" class="btn link inline" data-shake="'+b.key+'" data-off="1">לחזור להכנה בקנקן</button></div>';
     return h + '</div>';
   }
   /* change the wine total; a bottle added goes to the type with the fewest, a bottle removed comes from the type with the most */
