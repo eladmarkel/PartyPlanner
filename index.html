@@ -1300,7 +1300,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
           else if (grown[b.key] != null && overrides.cock && overrides.cock[b.key] != null) h += '<div class="note rec">הגדלתם את הקנקן לפי ההמלצה. <button type="button" class="btn link inline" data-ungrow="'+b.key+'">לחזור לכמות המקורית</button></div>';
           else if (b.small && !askOne) h += '<div class="note rec">ההמלצה שלנו: בכמות כזאת, המחושבת לפי היחסים שביקשת ולפרטי האירוע, קנקן לא ממש שווה את המאמץ… עדיף להכין כל כוס בנפרד. אם בכל זאת רוצים קנקן, אפשר להגדיל אותו.<span class="note-actions"><button type="button" class="btn link inline" data-shake="'+b.key+'">להכין כל כוס בנפרד</button><button type="button" class="btn link inline" data-batchgrow="'+b.key+'">להגדיל לקנקן</button></span></div>';
           /* default: one pitcher, however big. Over 1.5 L the guest may split it to fit the pitchers they have at home */
-          if (b.canSplit && multi) h += '<div class="row"><div class="what">לכמה קנקנים לחלק?<small>'+b.pitchers+' קנקנים של '+fmt(b.perPitcher)+' כל אחד</small></div>'+stepper('pit:'+b.key, b.pitchers, 'קנקנים', 'קנקנים', 1, b.maxPitchers, true)+'</div>'+(b.pitchers >= b.maxPitchers ? '<p class="hint" style="margin-top:6px">אי אפשר לחלק ליותר קנקנים: כל קנקן צריך לפחות '+MIN_BATCH_GLASSES+' כוסות.</p>' : '');
+          if (b.canSplit && multi) h += '<div class="row"><div class="what">לכמה קנקנים לחלק?<small>'+b.pitchers+' קנקנים של '+fmt(b.perPitcher)+' כל אחד</small></div>'+stepper('pit:'+b.key, b.pitchers, 'קנקנים', 'קנקנים', 1, b.maxPitchers, true)+'</div>'; 
           else if (b.canSplit) h += '<div class="note rec">המתכון לקנקן אחד של '+fmt(b.perPitcher)+'. אם אין קנקן כזה גדול בבית, אפשר לחלק את הכמות לכמה קנקנים. <button type="button" class="btn link inline" data-step="pit:'+b.key+'" data-d="1">לחלק לכמה קנקנים</button></div>';
           h += '<table class="recipe"><tbody>' + (multi ? '<tr class="water"><td colspan="2">המתכון לקנקן אחד. מכינים '+b.pitchers+' כאלה.</td></tr>' : '');
           b.lines.forEach(function(l){ h += '<tr><td>'+ING[l.key].name+(l.note ? '<small style="display:block;color:var(--ink-soft)">'+l.note.trim()+'</small>' : '')+'</td><td>'+l.ml+' מ"ל</td></tr>'; });
@@ -1338,7 +1338,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function citrusNote(b){
     var l = b.lines.filter(function(x){ return ING[x.key].kind === 'citrus' && x.total > 0; })[0]; if (!l) return '';
     var ing = ING[l.key], n = ceil(l.total / ing.perFruit);
-    return '<div class="note rec">ל-'+l.total+' מ"ל '+ing.name+' צריך בערך '+n+' '+ing.fruit+'. ' +
+    return '<div class="note">ל-'+l.total+' מ"ל '+ing.name+' צריך בערך '+n+' '+ing.fruit+'. ' +
       (l.total >= 1000 ? 'בכמות כזאת הכי פשוט לקנות מיץ לימון משומר או סחוט מוכן. כמובן שמיץ טרי תמיד יוצא טעים יותר.' : 'אפשר לחסוך את הסחיטה ולקנות מיץ לימון משומר, אבל מיץ טרי תמיד יוצא טעים יותר.') + '</div>';
   }
   function bottleLabel(b){ return (b.n === 1 ? 'בקבוק ' : b.n + ' בקבוקים של ') + sizeLabel(b.size); }
