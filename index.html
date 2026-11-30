@@ -564,8 +564,7 @@ function cockBoost(pct){ return pct < 50 ? 1 : pct < 60 ? 1.15 : pct < 70 ? 1.2 
 /* don't buy another bottle for a few glasses (a bigger bottle instead is fine): up to 3 glasses in a pitcher, 2 in a mixer.
    Counted by the cocktail's main spirit (gin in jasmine 45 ml, gin in negroni 30 ml, tequila in margarita 50 ml...) */
 var FIT_MAX_DROP = 2, FIT_MAX_DROP_PITCHER = 3;
-var MIN_BATCH_GLASSES = 7;   /* a pitcher under this is "too small": we recommend growing it to this size or making each glass alone */
-var MIN_PITCHER_GLASSES = 6; /* splitting into several pitchers: each keeps at least this many glasses */
+var MIN_BATCH_GLASSES = 7;   /* a pitcher under this is "too small": we recommend growing it to this size or making each glass alone; a split pitcher never goes under it either */
 var ONE_PITCHER_MAX_ML = 1500;
 /* a pitcher needs at least 6 servings; below that we offer: make a bigger pitcher, or shake each glass */
 var WINE_TYPES = [{key:'white',name:'לבן'},{key:'red',name:'אדום'},{key:'rose',name:'רוזה'}];
@@ -682,10 +681,10 @@ function splitBottles(total, ratios){
   return {bottles: base, uneven: uneven};
 }
 /* every liquid is rounded up to a multiple of 5 ml */
-/* A batch can be split into several pitchers. The recipe is per pitcher (each liquid rounded up to 5 ml);
+/* A batch can be split into several pitchers. The recipe is per pitcher, in whole glasses (each liquid rounded up to 5 ml);
    totals = per pitcher x pitchers, and the shopping list uses the totals. */
 function makeBatch(key, glasses, pitchers){
-  var c = cocktailByKey(key), p = Math.max(1, pitchers || 1), g = glasses / p, lines = [], sum = 0;
+  var c = cocktailByKey(key), p = Math.max(1, pitchers || 1), g = Math.ceil(glasses / p - EPS), lines = [], sum = 0; /* a split pitcher holds a whole number of glasses (rounded up) */
   Object.keys(c.ing).forEach(function(k){
     var ml = glasses > 0 ? ceil5(c.ing[k] * g) : 0;
     lines.push({key:k, ml:ml, total:ml * p, note:(c.note && c.note[k]) || ''}); sum += ml;
@@ -756,8 +755,8 @@ function calculate(input, overrides){
       var one = makeBatch(k, g, 1);
       if (one.total <= ONE_PITCHER_MAX_ML){ it = one; it.canSplit = false; }
       else {
-        /* each pitcher keeps at least MIN_PITCHER_GLASSES servings */
-        var maxP = Math.max(1, Math.floor(g / MIN_PITCHER_GLASSES));
+        /* each pitcher keeps at least MIN_BATCH_GLASSES servings */
+        var maxP = Math.max(1, Math.floor(g / MIN_BATCH_GLASSES));
         it = makeBatch(k, g, Math.min(maxP, (input.pitchers || {})[k] || 1)); it.canSplit = maxP > 1; it.maxPitchers = maxP;
       }
     }
