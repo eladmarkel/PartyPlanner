@@ -75,22 +75,24 @@ h2{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margi
 .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--sel);color:var(--ink)}
 
 /* splitter */
-.split{margin:6px 0 4px}
-.track{position:relative;height:46px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;margin:0 6px}
-.segm{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;overflow:hidden;white-space:nowrap;pointer-events:none}
-.segm.first{border-radius:0 14px 14px 0}
-.segm.last{border-radius:14px 0 0 14px}
-.segm.first.last{border-radius:14px}
-.handle{position:absolute;top:-6px;width:24px;height:58px;margin-right:-12px;border-radius:12px;background:var(--surface);border:2.5px solid var(--ink);cursor:grab;padding:0;touch-action:none}
-.handle::before{content:"";position:absolute;inset:-6px -14px}
-.handle::after{content:"";position:absolute;inset:17px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
-.track.dragging .handle{cursor:grabbing}
-.pcts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.pct{display:flex;align-items:center;gap:6px;font-weight:600;background:var(--bg);border-radius:12px;padding:6px 10px}
-.pct i{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
-.pct input{width:3.2ch;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);text-align:center;font-weight:700;padding:4px 2px;-moz-appearance:textfield}
+.split{margin:2px 0 0}
+.track{position:relative;height:58px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.segm{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;white-space:nowrap;pointer-events:none}
+.segm:not(.first){border-inline-start:3px solid #fff}
+.segm.first{border-radius:0 20px 20px 0}
+.segm.last{border-radius:20px 0 0 20px}
+.segm.first.last{border-radius:20px}
+.handle{position:absolute;top:50%;width:32px;height:32px;margin:-16px -16px 0 0;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(38,23,58,.28);cursor:grab;padding:0;touch-action:none;z-index:2}
+.handle::before{content:"";position:absolute;inset:-12px}
+.handle::after{content:"";position:absolute;inset:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.track.dragging .handle{cursor:grabbing;transform:scale(1.08)}
+.pcts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.pct{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;background:#F6F3FC;border-radius:18px;padding:10px 4px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.pn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:2.4em}
+.pct i{width:12px;height:12px;border-radius:50%;flex:none}
+.pv{display:flex;align-items:baseline;justify-content:center;gap:1px;font-family:var(--display);font-size:34px;line-height:1}
+.pct input{width:2.3ch;border:0;border-bottom:2px dashed #CFC4E6;border-radius:0;background:transparent;font:inherit;text-align:center;padding:0;-moz-appearance:textfield}
 .pct input::-webkit-outer-spin-button,.pct input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.wine-split-wrap{margin-top:14px}
 
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--surface);color:var(--cock-ink)}
@@ -184,10 +186,13 @@ body{background:#F6F3FC}
 .hero p:not(.brand){font-size:17px;max-width:30ch}
 .hero svg{max-width:230px;margin-top:12px}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}
-.st{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:4px solid var(--line);font-weight:700;font-size:15px;color:var(--ink-soft)}
-.st b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
+.st{appearance:none;background:none;border:0;border-top:4px solid var(--line);border-radius:0;padding:10px 0 6px;font:inherit;font-weight:700;font-size:16px;color:var(--ink-soft);cursor:pointer;text-align:center;transition:color .2s,border-color .2s}
+.st:hover{color:var(--ink)}
 .st.on{border-top-color:var(--ink);color:var(--ink)}
-.st.on b{background:var(--ink);color:#fff}
+@keyframes slideL{from{opacity:0;transform:translateX(-26px)}}
+@keyframes slideR{from{opacity:0;transform:translateX(26px)}}
+.slide-l{animation:slideL .28s ease-out}
+.slide-r{animation:slideR .28s ease-out}
 .sheet{background:var(--surface);border-radius:28px;padding:6px 20px;box-shadow:0 1px 2px rgba(38,23,58,.06),0 14px 34px -18px rgba(38,23,58,.22)}
 .sheet .field{background:none;border:0;border-radius:0;margin:0;padding:22px 0}
 .sheet .field+.field{border-top:1px solid #EEE9F7}
@@ -246,7 +251,7 @@ body{background:#F6F3FC}
 .modal-card h3{margin:0 0 8px;font-family:var(--display);font-size:38px;line-height:1}
 .modal-card p{margin:0 0 18px;color:var(--ink-soft)}
 .modal-card .btns{display:flex;flex-direction:column;gap:10px}
-@media (prefers-reduced-motion: reduce){.card,.dot{transition:none}.car{scroll-behavior:auto}}
+@media (prefers-reduced-motion: reduce){.slide-l,.slide-r{animation:none}.card,.dot{transition:none}.car{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -429,8 +434,8 @@ body{background:#F6F3FC}
     <p>ספרו לנו על האירוע ועל מה שותים, וקבלו רשימת קניות מסודרת.</p>
     <svg viewBox="96 24 296 226" role="img" aria-label="כוס בירה עם קצף, כוס יין אדום ומוחיטו"><ellipse cx="244" cy="238" rx="140" ry="8" fill="#DCD4EA"/><path d="M112 96H188L180 228Q179 236 171 236H129Q121 236 120 228Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M114.5 118H185.5L178.6 226Q178 231 172 231H128Q122 231 121.4 226Z" fill="#E8962A" stroke="none"></path><path d="M108 112Q104 92 122 92Q126 78 144 84Q156 72 170 84Q190 80 192 98Q196 112 186 116Q150 124 114 118Q106 118 108 112Z" fill="#FFFFFF" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></path><path d="M112 96H188L180 228Q179 236 171 236H129Q121 236 120 228Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><g fill="#FFFFFF" fill-opacity="0.55"><circle cx="140" cy="212" r="3"></circle><circle cx="138" cy="190" r="2.5"></circle><circle cx="141" cy="170" r="2"></circle><circle cx="139" cy="152" r="1.6"></circle><circle cx="164" cy="206" r="2.6"></circle><circle cx="166" cy="182" r="2.1"></circle><circle cx="163" cy="160" r="1.7"></circle><circle cx="165" cy="140" r="1.3"></circle></g><path d="M110 98.5L109.5 117C109 128 109 138 110.5 145C111.5 151.5 119.5 151.5 119.6 145C119.8 137 118.5 127 119.5 119L121 98.5Z" fill="#FFFFFF" stroke="none"></path><path d="M109.5 117C109 128 109 138 110.5 145C111.5 151.5 119.5 151.5 119.6 145C119.8 137 118.5 127 119.5 119" fill="none" stroke="#26173A" stroke-width="2.4" stroke-linecap="round"></path><g transform="translate(-10 0)"><path d="M220 70H290Q292 140 255 150Q218 140 220 70Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M221.5 102H288.5Q285 138 255 145Q225 138 221.5 102Z" fill="#B23A62" stroke="none"></path><path d="M255 150V228" fill="none" stroke="#26173A" stroke-width="3" stroke-linecap="round"></path><ellipse cx="255" cy="232" rx="26" ry="5" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></ellipse><path d="M220 70H290Q292 140 255 150Q218 140 220 70Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><ellipse cx="255" cy="232" rx="26" ry="5" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></ellipse></g><g transform="translate(-140 0)"><path d="M500 30L478 92" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round"></path><path d="M500 30L478 92" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M445.6 96H506.4L501.2 226Q500.6 231 494 231H458Q451.4 231 450.8 226Z" fill="#E4F0C8" stroke="none"></path><path d="M478 94L464 214" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"></path><path d="M478 94L464 214" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"></path><rect x="458" y="120" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="478" y="150" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="460" y="182" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><ellipse cx="466" cy="92" transform="rotate(-25 466 92)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="486" cy="88" transform="rotate(22 486 88)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="484" cy="170" transform="rotate(30 484 170)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="470" cy="212" transform="rotate(-20 470 212)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><circle cx="446" cy="74" r="16" fill="#C9DC4E" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M446 58V90M430 74H462M434.7 62.7L457.3 85.3M457.3 62.7L434.7 85.3" fill="none" stroke="#26173A" stroke-width="1.4" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path></g></svg>
   </header>
-  <div class="view-top hidden" id="top2"><p class="brand">חגיגה</p><button type="button" class="btn back-btn" id="btn-step-back">חזרה</button></div>
-  <nav class="steps" id="steps" aria-label="שלבים"><span class="st on" aria-current="step"><b>1</b>פרטי האירוע</span><span class="st"><b>2</b>מה שותים</span></nav>
+  <div class="view-top hidden" id="top2"><p class="brand">חגיגה</p></div>
+  <nav class="steps" id="steps" role="tablist" aria-label="שלבים"><button type="button" role="tab" class="st on" data-step="1" aria-selected="true">פרטי האירוע</button><button type="button" role="tab" class="st" data-step="2" aria-selected="false">מה שותים</button></nav>
 
   <div id="step1">
    <div class="sheet">
@@ -576,7 +581,7 @@ var ING = {
   lime:{name:'מיץ ליים',kind:'citrus',perFruit:30,fruit:'ליימים'},
   lemon:{name:'מיץ לימון',kind:'citrus',perFruit:35,fruit:'לימונים'},
   syrup:{name:'מי סוכר',kind:'syrup'}, agave:{name:'סירופ אגבה',kind:'syrup'},
-  vodka:{name:'וודקה',kind:'spirit'}, whisky:{name:'וויסקי',kind:'spirit'}, arak:{name:'ערק',kind:'spirit'}, ouzo:{name:'אוזו',kind:'spirit'},
+  vodka:{name:'וודקה',kind:'spirit'}, arak:{name:'ערק',kind:'spirit'}, ouzo:{name:'אוזו',kind:'spirit'},
   tonic:{name:'טוניק',kind:'mixer',pack:1500,packName:'בקבוק 1.5 ליטר',packPlural:'בקבוקים של 1.5 ליטר',small:{size:200,max:3,name:'בקבוקון של 200 מ"ל',plural:'בקבוקונים של 200 מ"ל'}},
   lemonade:{name:'לימונדה',kind:'mixer',pack:1500,packName:'בקבוק 1.5 ליטר',packPlural:'בקבוקים של 1.5 ליטר'},
   grapefruit:{name:'מיץ אשכוליות',kind:'mixer',pack:1500,packName:'בקבוק 1.5 ליטר',packPlural:'בקבוקים של 1.5 ליטר'},
@@ -585,7 +590,6 @@ var ING = {
   aperol:{name:'אפרול',kind:'spirit'},
   prosecco:{name:'פרוסקו',kind:'mixer',pack:750,packName:'בקבוק 750 מ"ל',packPlural:'בקבוקים של 750 מ"ל'},
   soda:{name:'סודה',kind:'mixer',pack:1500,packName:'בקבוק 1.5 ליטר',packPlural:'בקבוקים של 1.5 ליטר'},
-  cola:{name:'קולה',kind:'mixer',pack:1500,packName:'בקבוק 1.5 ליטר',packPlural:'בקבוקים של 1.5 ליטר'},
   cranberry:{name:'מיץ חמוציות',kind:'mixer',pack:1000,packName:'בקבוק 1 ליטר',packPlural:'בקבוקים של 1 ליטר'}
 };
 var COCKTAILS = [
@@ -616,8 +620,6 @@ var MIXERS = [
   {key:'aperol', name:'אפרול', spirit:'aperol', garnish:[{fruit:'orange',per:8}], garnishText:'פרוסת תפוז', deco:{fruit:'orange'},
    options:[{mixer:'prosecco', label:'פרוסקו', name:'אפרול שפריץ', tags:['מריר','תוסס','קליל'], color:'#F26B21', fizz:true, glass:'wine',
              parts:[{key:'aperol', ml:60}, {key:'prosecco', ml:90}, {key:'soda', ml:30}], serve:'בכוס יין גדולה: קודם האפרול, אחריו הפרוסקו, ורק אז ממלאים בקרח. מוסיפים מעט סודה, מערבבים קלות, ומסיימים בפרוסת תפוז בתוך הכוס.'}]},
-  {key:'rum', name:'רום', spirit:'rum', garnish:[{fruit:'lemon',per:4}], garnishText:'פרוסת לימון. מומלץ לסחוט לכל כוס קצת מיץ לימון', deco:{fruit:'lemon'},
-   options:[{mixer:'cola', label:'קולה', name:'רום קולה', tags:['מתוק','מוגז','קליל'], color:'#5A2E1A', fizz:true}]},
   {key:'vodka', name:'וודקה', spirit:'vodka', garnish:[], garnishText:'', deco:{},
    options:[{mixer:'redbull', label:'רד בול', name:'וודקה רד בול', tags:['מתוק','מוגז','אנרגטי'], color:'#E9C64A', fizz:true},
             {mixer:'cranberry', label:'חמוציות', name:'וודקה חמוציות', tags:['חמצמץ','פירותי','רענן'], color:'#C2253F'}]}
@@ -786,7 +788,7 @@ function calculate(input, overrides){
   return r;
 }
 /* Bottle sizes to buy (ml): 700 ml and 1 liter for every spirit. */
-var BOTTLES = {tequila:[700,1000], cointreau:[700,1000], gin:[700,1000], campari:[700,1000], vermouth:[700,1000], rum:[700,1000], vodka:[700,1000], arak:[700,1000], ouzo:[700,1000], whisky:[700,1000], aperol:[700,1000]};
+var BOTTLES = {tequila:[700,1000], cointreau:[700,1000], gin:[700,1000], campari:[700,1000], vermouth:[700,1000], rum:[700,1000], vodka:[700,1000], arak:[700,1000], ouzo:[700,1000], aperol:[700,1000]};
 /* cheapest-in-volume combination that covers the need; ties -> fewer bottles */
 function pickBottles(need, sizes){
   if (need <= 0) return [];
@@ -831,7 +833,7 @@ function citrusCount(r, fk){
 var CODE_ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 var CODE_WINES = ['white','red','rose'];
 var CODE_COCKTAILS = ['margarita','negroni','jasmine','mojito','basil'];
-var CODE_BASES = ['arak','ouzo','gin','campari','aperol','rum','vodka'];
+var CODE_BASES = ['arak','ouzo','gin','campari','aperol','vodka'];
 var CODE_FIELDS = [['v',1],['guests',10],['party',1],['noon',1],['drinkers',2],['hours',2],['beer',7],['wine',7],['wt',3],['wWhite',7],['wRed',7],['drinks',12]]
   .concat(CODE_BASES.map(function(b){ return ['o_' + b, 2]; }));
 function encodeCalc(s, compact){
@@ -954,12 +956,12 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var row = document.createElement('div'); row.className = 'pcts';
     var inputs = segs.map(function(s, i){
       var lab = document.createElement('label'); lab.className = 'pct';
-      lab.innerHTML = '<i style="background:'+s.color+'"></i><span>'+s.label+'</span>';
+      lab.innerHTML = '<span class="pn"><i style="background:'+s.color+'"></i>'+s.label+'</span>';
       var inp = document.createElement('input'); inp.type='number'; inp.inputMode='numeric'; inp.min=0; inp.max=100; inp.step=1;
       inp.setAttribute('aria-label', 'אחוז ' + s.label);
       inp.addEventListener('change', function(){ setValue(i, inp.value); });
       inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ inp.blur(); } });
-      lab.appendChild(inp); lab.appendChild(document.createTextNode('%'));
+      var pv = document.createElement('span'); pv.className = 'pv'; pv.appendChild(inp); pv.appendChild(document.createTextNode('%')); lab.appendChild(pv);
       row.appendChild(lab); return inp;
     });
     el.appendChild(track); el.appendChild(row);
@@ -990,7 +992,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       var start = 0;
       segEls.forEach(function(d, i){
         d.style.right = start + '%'; d.style.width = vals[i] + '%';
-        d.textContent = vals[i] >= 20 ? vals[i] + '%' : '';
+        d.textContent = vals[i] >= 15 ? vals[i] + '%' : '';
         start += vals[i];
       });
       var c = cuts();
@@ -1277,15 +1279,15 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var h = '';
     if (state.mix[0] > 0){
       h += '<div class="res beer"><div class="res-head"><svg aria-hidden="true"><use href="#ic-beer"/></svg><h3>בירה</h3></div>';
-      h += '<div class="row">'+stepper('six', r.six, sixWord(r.six), 'שישיות')+'<div class="what"><small>'+(r.six*6)+' בקבוקים של 330 מ"ל</small>'+(userEdits.six?'<span class="edited">נערך</span>':'')+'</div></div>';
+      h += '<div class="row">'+stepper('six', r.six, sixWord(r.six), 'שישיות')+'<div class="what">בקבוקי 330 מ"ל<small>'+(r.six*6)+' בקבוקים בסך הכול</small>'+(userEdits.six?'<span class="edited">נערך</span>':'')+'</div></div>';
       if (r.sixSuggest && overrides.six == null) h += '<div class="note rec">'+suggestNote(r.six, r.sixSuggest, 'six')+'</div>';
       h += '</div>';
     }
     if (state.mix[1] > 0){
       h += '<div class="res wine"><div class="res-head"><svg aria-hidden="true"><use href="#ic-wine"/></svg><h3>יין</h3></div>';
       var wTypes = r.wineSplit.length, one = r.wineSplit[0];
-      var lbl = wTypes > 1 ? 'כמה בקבוקים בסך הכול' : (one.name ? 'יין '+one.name : 'יין');
-      h += '<div class="row"><div class="what">'+lbl+(userEdits.winetot?'<span class="edited">נערך</span>':'')+(wTypes === 1 && !one.name ? '<small>בחרו למעלה לבן, אדום או רוזה</small>' : '')+'</div>'+stepper('winetot', r.wineTotal, bottleWord(r.wineTotal), 'בקבוקי יין')+'</div>';
+      var lbl = wTypes > 1 ? 'סך הכול' : (one.name ? 'יין '+one.name : 'יין');
+      h += '<div class="row">'+stepper('winetot', r.wineTotal, bottleWord(r.wineTotal), 'בקבוקי יין')+'<div class="what">'+lbl+(userEdits.winetot?'<span class="edited">נערך</span>':'')+'</div></div>';
       /* more types chosen than bottles: offer the bottles that let every type in */
       var nT = r.wineSplit.length, missing = r.wineSplit.filter(function(w){ return w.n === 0; });
       if (nT > 1 && r.wineTotal > 0 && r.wineTotal < nT && overrides.wineTotal == null){
@@ -1298,8 +1300,8 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
         h += '<div class="split-rows"><p class="sub-label" style="margin:14px 0 0">איך לחלק?'+(userEdits.wdist?'<span class="edited">נערך</span>':'')+'</p>';
         r.wineSplit.forEach(function(w){
           h += editMode
-            ? '<div class="row"><label class="what" for="wsp-'+w.key+'">יין '+w.name+'</label><span class="wine-in"><input id="wsp-'+w.key+'" type="number" inputmode="numeric" min="0" max="'+r.wineTotal+'" step="1" value="'+w.n+'" data-wsplit="'+w.key+'"><small>'+bottleWord(w.n)+'</small></span></div>'
-            : '<div class="row"><div class="what">יין '+w.name+'</div><span class="qty" style="font-size:30px">'+w.n+'<small>'+bottleWord(w.n)+'</small></span></div>';
+            ? '<div class="row"><span class="wine-in"><input id="wsp-'+w.key+'" type="number" inputmode="numeric" min="0" max="'+r.wineTotal+'" step="1" value="'+w.n+'" data-wsplit="'+w.key+'" aria-label="בקבוקי יין '+w.name+'"><small>'+bottleWord(w.n)+'</small></span><label class="what" for="wsp-'+w.key+'">יין '+w.name+'</label></div>'
+            : '<div class="row"><span class="qty" style="font-size:30px">'+w.n+'<small>'+bottleWord(w.n)+'</small></span><div class="what">יין '+w.name+'</div></div>';
         });
         h += '<p class="hint" style="margin-top:8px">'+(editMode ? 'כתבו כמה בקבוקים מכל סוג, והשאר יושלם לבד.' : 'לשינוי החלוקה בין הסוגים אפשר לערוך את הרשימה בכפתור למעלה.')+'</p></div>';
         if (r.wineShort && !userEdits.wdist && !(r.wineTotal < nT && overrides.wineTotal == null)) h += '<div class="note rec">לא לכל סוג יצא בקבוק. אפשר לשנות את החלוקה, או להוסיף בקבוקים בעריכת הרשימה.</div>';
@@ -1534,15 +1536,30 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
 
   /* ---------- views: the form, the shopping list, the feedback page ---------- */
   var pushed = false, pushedStep = false, step = 1;
-  function setStep(n){
+  function setStep(n, dir){
     step = n;
+    var box = $('step' + n);
     $('step1').classList.toggle('hidden', n !== 1); $('step2').classList.toggle('hidden', n !== 2);
     $('hero').classList.toggle('hidden', n !== 1); $('top2').classList.toggle('hidden', n !== 2);
-    [].slice.call(document.querySelectorAll('#steps .st')).forEach(function(el, i){
-      el.classList.toggle('on', i === n - 1); if (i === n - 1) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
+    [].slice.call(document.querySelectorAll('#steps .st')).forEach(function(el){
+      var on = +el.dataset.step === n; el.classList.toggle('on', on); el.setAttribute('aria-selected', on);
     });
     window.scrollTo(0, 0);
+    if (dir){ box.classList.remove('slide-l', 'slide-r'); void box.offsetWidth; box.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
     if (n === 2) paintCars();
+  }
+  /* between the two steps: the tabs at the top, or a swipe. Step 2 needs the event details first */
+  function goStep(n){
+    if (n === step) return;
+    if (n === 2){
+      var miss = renderGate().filter(function(m){ return $('step1').contains($(m[1])); });
+      if (miss.length){ goTo(miss[0][1]); return; }
+      setStep(2, 1);
+      try { if (!pushedStep){ history.pushState({v:'s2'}, ''); pushedStep = true; } } catch(e){}
+    } else {
+      if (pushedStep){ pushedStep = false; try { history.back(); return; } catch(e){} }
+      setStep(1, -1);
+    }
   }
   function showView(v){
     view = v;
@@ -1554,15 +1571,20 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function goBack(){ if (pushed){ pushed = false; try { history.back(); return; } catch(e){} } showView('form'); renderGate(); }
   window.addEventListener('popstate', function(){
     if (view === 'res'){ pushed = false; showView('form'); renderGate(); }
-    else if (view === 'form' && step === 2){ pushedStep = false; setStep(1); }
+    else if (view === 'form' && step === 2){ pushedStep = false; setStep(1, -1); }
   });
-  $('btn-next').onclick = function(){
-    var miss = renderGate().filter(function(m){ return $('step1').contains($(m[1])); });
-    if (miss.length){ goTo(miss[0][1]); return; }
-    setStep(2);
-    try { if (!pushedStep){ history.pushState({v:'s2'}, ''); pushedStep = true; } } catch(e){}
-  };
-  $('btn-step-back').onclick = function(){ if (pushedStep){ pushedStep = false; try { history.back(); return; } catch(e){} } setStep(1); };
+  $('btn-next').onclick = function(){ goStep(2); };
+  $('steps').addEventListener('click', function(e){ var t = e.target.closest('.st'); if (t) goStep(+t.dataset.step); });
+  var sx = 0, sy = 0, swipeOk = false;
+  $('view-form').addEventListener('touchstart', function(e){
+    var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+    swipeOk = e.touches.length === 1 && !e.target.closest('.car, .track, input, button.dot');
+  }, {passive:true});
+  $('view-form').addEventListener('touchend', function(e){
+    if (!swipeOk) return; swipeOk = false;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) goStep(dx > 0 ? 2 : 1);  /* the site reads right to left: step 2 is on the left */
+  }, {passive:true});
   $('btn-back').onclick = goBack; $('btn-back2').onclick = goBack;
   $('btn-edit').onclick = function(){ editMode = !editMode; render(); };
   $('btn-edit2').onclick = function(){ editMode = !editMode; render(); if (editMode) $('h-res').scrollIntoView({behavior:'smooth', block:'start'}); };
