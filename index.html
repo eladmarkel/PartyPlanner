@@ -41,6 +41,12 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
 button,input{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
+.prog{list-style:none;margin:0;padding:16px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.prog li{font-size:13px;color:var(--ink-soft);opacity:.75;text-align:right}
+.prog li::before{content:"";display:block;height:5px;border-radius:3px;background:#DCD4EA;margin-bottom:6px}
+.prog li.on{opacity:1}
+.prog li.on::before{background:var(--sel-deep)}
+.prog li.now{font-weight:700;color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
 
 .hero{padding:28px 0 8px;text-align:center}
@@ -408,6 +414,7 @@ body{background:#F6F3FC}
 </svg>
 
 <main class="wrap" id="app" aria-hidden="true">
+ <ol class="prog" id="prog" aria-label="התקדמות"><li data-n="1">מה האירוע</li><li data-n="2">מה שותים</li><li data-n="3">רשימת קניות</li></ol>
  <div id="view-form">
   <header class="hero" id="hero">
     <p class="brand">חגיגה</p>
@@ -1522,6 +1529,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     window.scrollTo(0, 0);
     if (dir){ box.classList.remove('slide-l', 'slide-r'); void box.offsetWidth; box.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
     if (n === 2){ paintCars(); }
+    paintProg();
   }
   /* between the two steps: "continue" (needs the event details first) and "previous page" */
   function nextStep(){
@@ -1534,6 +1542,10 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     if (pushedStep){ pushedStep = false; try { history.back(); return; } catch(e){} }
     setStep(1, -1);
   }
+  function paintProg(){
+    var cur = view === 'res' ? 3 : step;
+    document.querySelectorAll('#prog li').forEach(function(li){ var n = +li.dataset.n; li.classList.toggle('on', n <= cur); li.classList.toggle('now', n === cur); if (n === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  }
   function showView(v){
     view = v;
     $('view-form').classList.toggle('hidden', v !== 'form');
@@ -1541,6 +1553,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     $('fb-wrap').classList.toggle('hidden', v !== 'res');
     window.scrollTo(0, 0);
     if (v === 'form' && step === 2) paintCars();
+    paintProg();
   }
   function goBack(){ if (pushed){ pushed = false; try { history.back(); return; } catch(e){} } showView('form'); renderGate(); }
   window.addEventListener('popstate', function(){
