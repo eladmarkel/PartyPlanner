@@ -216,7 +216,8 @@ body{background:#F6F3FC}
 #calc-wrap .gate-text{margin:0 0 12px;text-align:center;color:var(--ink-soft)}
 #calc-wrap .gate-text.miss{color:var(--ink)}
 #step2 .view-top,#top2{padding-top:18px}
-.view-top .back-btn{min-height:44px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.top-actions .btn{min-height:44px}
 .chip{border-color:transparent;background:#F6F3FC;min-height:44px;padding:9px 18px}
 .chips .chip[aria-pressed="false"]:hover{background:#EDE7FA}
 .car-block+.car-block{margin-top:26px}
@@ -494,10 +495,10 @@ body{background:#F6F3FC}
  </div>
 
  <section id="view-res" class="hidden" aria-labelledby="h-res">
-  <div class="view-top"><p class="brand">חגיגה</p><button type="button" class="btn back-btn" id="btn-back">חזרה לטופס</button></div>
+  <div class="view-top"><p class="brand">חגיגה</p></div>
   <div class="res-title"><h2 id="h-res" tabindex="-1">מה לקנות</h2></div>
   <p class="res-summary" id="res-summary"></p>
-  <button type="button" class="btn ghost small" id="btn-edit" aria-pressed="false">לערוך את הרשימה</button>
+  <div class="top-actions"><button type="button" class="btn back-btn small" id="btn-back">חזרה לטופס</button><button type="button" class="btn ghost small" id="btn-edit" aria-pressed="false">לערוך את הרשימה</button></div>
   <p class="edit-hint hidden" id="edit-hint">אפשר לשנות כל כמות עם הפלוס והמינוס. הרשימה לוואטסאפ מתעדכנת בהתאם.</p>
   <div id="res-body" aria-live="polite"></div>
   <div class="final"><h3>הרשימה הסופית</h3><pre id="final-list"></pre></div>
@@ -1263,7 +1264,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       h += '<div class="res wine"><div class="res-head"><svg aria-hidden="true"><use href="#ic-wine"/></svg><h3>יין</h3></div>';
       var wTypes = r.wineSplit.length, one = r.wineSplit[0];
       var lbl = wTypes > 1 ? 'סך הכול' : (one.name ? 'יין '+one.name : 'יין');
-      h += '<div class="row">'+stepper('winetot', r.wineTotal, bottleWord(r.wineTotal), 'בקבוקי יין')+'<div class="what">'+lbl+(userEdits.winetot?'<span class="edited">נערך</span>':'')+'</div></div>';
+      h += '<div class="row">'+stepper('winetot', r.wineTotal, bottleWord(r.wineTotal), 'בקבוקי יין')+'<div class="what"><span class="plain">'+lbl+'</span>'+(userEdits.winetot?'<span class="edited">נערך</span>':'')+'</div></div>';
       /* more types chosen than bottles: offer the bottles that let every type in */
       var nT = r.wineSplit.length, missing = r.wineSplit.filter(function(w){ return w.n === 0; });
       if (nT > 1 && r.wineTotal > 0 && r.wineTotal < nT && overrides.wineTotal == null){
@@ -1276,8 +1277,8 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
         h += '<div class="split-rows"><p class="sub-label" style="margin:14px 0 0">איך לחלק?'+(userEdits.wdist?'<span class="edited">נערך</span>':'')+'</p>';
         r.wineSplit.forEach(function(w){
           h += editMode
-            ? '<div class="row"><span class="wine-in"><input id="wsp-'+w.key+'" type="number" inputmode="numeric" min="0" max="'+r.wineTotal+'" step="1" value="'+w.n+'" data-wsplit="'+w.key+'" aria-label="בקבוקי יין '+w.name+'"><small>'+bottleWord(w.n)+'</small></span><label class="what" for="wsp-'+w.key+'">יין '+w.name+'</label></div>'
-            : '<div class="row"><span class="qty" style="font-size:30px">'+w.n+'<small>'+bottleWord(w.n)+'</small></span><div class="what">יין '+w.name+'</div></div>';
+            ? '<div class="row"><span class="wine-in"><input id="wsp-'+w.key+'" type="number" inputmode="numeric" min="0" max="'+r.wineTotal+'" step="1" value="'+w.n+'" data-wsplit="'+w.key+'" aria-label="בקבוקי יין '+w.name+'"><small>'+bottleWord(w.n)+'</small></span><label class="what" for="wsp-'+w.key+'"><span class="plain">יין '+w.name+'</span></label></div>'
+            : '<div class="row"><span class="qty" style="font-size:30px">'+w.n+'<small>'+bottleWord(w.n)+'</small></span><div class="what"><span class="plain">יין '+w.name+'</span></div></div>';
         });
         h += '<p class="hint" style="margin-top:8px">'+(editMode ? 'כתבו כמה בקבוקים מכל סוג, והשאר יושלם לבד.' : 'לשינוי החלוקה בין הסוגים אפשר לערוך את הרשימה בכפתור למעלה.')+'</p></div>';
         if (r.wineShort && !userEdits.wdist && !(r.wineTotal < nT && overrides.wineTotal == null)) h += '<div class="note rec">לא לכל סוג יצא בקבוק. אפשר לשנות את החלוקה, או להוסיף בקבוקים בעריכת הרשימה.</div>';
