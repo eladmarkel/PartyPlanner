@@ -208,11 +208,12 @@ body{background:#F6F3FC}
 .seg.tiles[data-key="drinkers"] .ti{width:40px;height:40px}
 .seg.tiles .ti{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .next-wrap,#calc-wrap{margin-top:18px}
-#calc-wrap .btn+.btn{margin-top:10px}
 #step2>.sheet:first-child,#step1>.sheet:first-child{margin-top:14px}
 .back-circle{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
 .back-circle svg{width:44px;height:44px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(38,23,58,.12),0 4px 12px -4px rgba(38,23,58,.25);fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .back-circle:hover svg{background:#EFE9FB}
+.back-circle.mid{margin:16px auto 0}
+.what .plain{font-weight:400;color:var(--ink-soft)}
 .next-wrap .btn,#calc-wrap .btn{width:100%;font-size:20px;min-height:58px;border-radius:18px}
 .next-wrap .btn.off{opacity:.4}
 #calc-wrap .gate-text{margin:0 0 12px;text-align:center;color:var(--ink-soft)}
@@ -512,7 +513,7 @@ body{background:#F6F3FC}
    <section class="block" id="calc-wrap">
     <p class="gate-text" id="calc-text">הכול מוכן. נחשב לכם כמה לקנות מכל דבר.</p>
     <button type="button" class="btn dark" id="btn-calc">יאללה, תחשבו לי</button>
-    <button type="button" class="btn ghost" id="btn-prev">לדף הקודם</button>
+    <button type="button" class="back-circle mid" id="btn-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>לדף הקודם</span></button>
    </section>
   </div>
  </div>
@@ -1282,7 +1283,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var h = '';
     if (state.mix[0] > 0){
       h += '<div class="res beer"><div class="res-head"><svg aria-hidden="true"><use href="#ic-beer"/></svg><h3>בירה</h3></div>';
-      h += '<div class="row">'+stepper('six', r.six, sixWord(r.six), 'שישיות')+'<div class="what">בקבוקי 330 מ"ל<small>'+(r.six*6)+' בקבוקים בסך הכול</small>'+(userEdits.six?'<span class="edited">נערך</span>':'')+'</div></div>';
+      h += '<div class="row">'+stepper('six', r.six, sixWord(r.six), 'שישיות')+'<div class="what"><span class="plain">'+(r.six*6)+' בקבוקים של 330 מ"ל</span>'+(userEdits.six?'<span class="edited">נערך</span>':'')+'</div></div>';
       if (r.sixSuggest && overrides.six == null) h += '<div class="note rec">'+suggestNote(r.six, r.sixSuggest, 'six')+'</div>';
       h += '</div>';
     }
