@@ -259,11 +259,11 @@ body{background:#F6F3FC}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-card">
     <svg viewBox="0 0 296 226" width="130" aria-hidden="true"><use href="#ill-trio"/></svg>
-    <h2 id="gate-title" tabindex="-1">רגע לפני שמתחילים</h2>
-    <p id="gate-text">האתר עוסק באלכוהול ומיועד לבני 18 ומעלה. מלאו לך 18?</p>
+    <h2 id="gate-title" tabindex="-1">האם את/ה מעל גיל 18?</h2>
+    <p id="gate-text" class="hidden"></p>
     <div class="btns" id="gate-btns">
-      <button class="btn ghost" id="gate-yes">כן, אני מעל 18</button>
-      <button class="btn ghost" id="gate-no">עוד לא</button>
+      <button class="btn ghost" id="gate-yes">כן</button>
+      <button class="btn ghost" id="gate-no">לא</button>
     </div>
   </div>
 </div>
@@ -883,7 +883,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   $('gate-yes').onclick = function(){ store.set('chagiga18','1'); openApp(); };
   $('gate-no').onclick = function(){
     $('gate-title').textContent = 'נתראה בעוד כמה שנים';
-    $('gate-text').textContent = 'האתר מיועד לבני 18 ומעלה בלבד.';
+    $('gate-text').textContent = 'האתר מיועד לבני 18 ומעלה בלבד.'; $('gate-text').classList.remove('hidden');
     $('gate-btns').classList.add('hidden');
   };
 
