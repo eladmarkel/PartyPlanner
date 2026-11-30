@@ -168,8 +168,6 @@ footer{margin-top:36px;text-align:center;color:var(--ink-soft);font-size:14px}
 .btn.dark{background:var(--ink);color:#fff}
 .gate-card .btn.ghost:hover{background:#ECE6F8}
 .hidden{display:none !important}
-#results.waiting .actions,#results.waiting .final{display:none}
-#results.locked #res-body,#results.locked .actions,#results.locked .final{display:none}
 .field.flash{outline:3px solid #B23A62;outline-offset:2px;transition:outline-color .3s}
 .loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20}
 .loader-glass{width:170px;height:190px;display:block;margin:0 auto}
@@ -325,26 +323,7 @@ body{background:#F6F3FC}
         <path d="M84 42C86 30 98 26 100 34C101 40 92 40 93 34" fill="none" stroke="#E9C93A" stroke-width="5"/>
       </g>
     </symbol>
-    <symbol id="g-mojito" viewBox="0 0 120 140">
-      <g stroke="#26173A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M36 14H84L81 126Q81 130 77 130H43Q39 130 39 126Z" fill="#fff"/>
-        <path d="M37.3 38H82.7L80.3 122H39.7Z" fill="#E4F0C8" stroke="none"/>
-        <g fill="#fff" stroke-width="1.6">
-          <rect x="44" y="50" width="16" height="15" rx="3" transform="rotate(-10 52 57)"/>
-          <rect x="60" y="70" width="16" height="15" rx="3" transform="rotate(12 68 77)"/>
-          <rect x="45" y="88" width="16" height="15" rx="3" transform="rotate(6 53 95)"/>
-          <rect x="60" y="102" width="15" height="14" rx="3" transform="rotate(-8 67 109)"/>
-        </g>
-        <g fill="#3FA34D" stroke-width="1.6">
-          <ellipse cx="50" cy="36" rx="9" ry="5" transform="rotate(-25 50 36)"/>
-          <ellipse cx="64" cy="32" rx="9" ry="5" transform="rotate(20 64 32)"/>
-          <ellipse cx="56" cy="78" rx="7" ry="4" transform="rotate(30 56 78)"/>
-        </g>
-        <path d="M70 38L92 4" stroke="#14917A" stroke-width="5" fill="none"/>
-        <path d="M84 20Q100 22 98 36Q86 36 82 26Z" fill="#C9DC4E"/>
-        <path d="M36 14H84" fill="none"/>
-      </g>
-    </symbol>
+    <symbol id="g-mojito" viewBox="0 0 120 140"><g transform="translate(31 2) scale(0.62) translate(-428 -28)"><path d="M500 30L478 92" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round"></path><path d="M500 30L478 92" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="#FFFFFF" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path><path d="M445.6 96H506.4L501.2 226Q500.6 231 494 231H458Q451.4 231 450.8 226Z" fill="#E4F0C8" stroke="none"></path><path d="M478 94L464 214" fill="none" stroke="#26173A" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"></path><path d="M478 94L464 214" fill="none" stroke="#14917A" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"></path><rect x="458" y="120" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="478" y="150" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><rect x="460" y="182" width="20" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.75" stroke="#26173A" stroke-width="1.6"></rect><ellipse cx="466" cy="92" transform="rotate(-25 466 92)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="486" cy="88" transform="rotate(22 486 88)" rx="10" ry="5.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="484" cy="170" transform="rotate(30 484 170)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><ellipse cx="470" cy="212" transform="rotate(-20 470 212)" rx="8" ry="4.5" fill="#3FA34D" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></ellipse><circle cx="446" cy="74" r="16" fill="#C9DC4E" stroke="#26173A" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M446 58V90M430 74H462M434.7 62.7L457.3 85.3M457.3 62.7L434.7 85.3" fill="none" stroke="#26173A" stroke-width="1.4" stroke-linecap="round"></path><path d="M444 70H508L502 228Q501 236 493 236H459Q451 236 450 228Z" fill="none" stroke="#26173A" stroke-width="3" stroke-linejoin="round"></path></g></symbol>
     <symbol id="g-basil" viewBox="0 0 120 140">
       <g stroke="#26173A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
         <path d="M26 46H94L90 120Q90 126 84 126H36Q30 126 30 120Z" fill="#fff"/>
@@ -521,7 +500,7 @@ body{background:#F6F3FC}
   <button type="button" class="btn ghost small" id="btn-edit" aria-pressed="false">לערוך את הרשימה</button>
   <p class="edit-hint hidden" id="edit-hint">אפשר לשנות כל כמות עם הפלוס והמינוס. הרשימה לוואטסאפ מתעדכנת בהתאם.</p>
   <div id="res-body" aria-live="polite"></div>
-  <div class="final" id="final-wrap"><h3>הרשימה הסופית</h3><pre id="final-list"></pre></div>
+  <div class="final"><h3>הרשימה הסופית</h3><pre id="final-list"></pre></div>
   <div class="actions">
     <a class="btn wa hidden" id="btn-wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
     <button type="button" class="btn wa" id="btn-copy">העתקת הרשימה</button>
@@ -1030,11 +1009,8 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     renderWine(); changed();
   });
 
-  var COCK_COLORS = {margarita:{c:'#C9DC4E',t:'#26173A'}, negroni:{c:'#C8263A',t:'#fff'}, jasmine:{c:'#F2876A',t:'#26173A'}, mojito:{c:'#3FA34D',t:'#fff'}, basil:{c:'#9BCB52',t:'#26173A'},
-    gt:{c:'#8FCFE0',t:'#26173A'}, arak:{c:'#E9D9A6',t:'#26173A'}, campari_oj:{c:'#F28C28',t:'#26173A'}, vrb:{c:'#2D5DA8',t:'#fff'}};
   /* a mix's current choice (the first mixer by default) */
   function mixOf(k){ return mixChoice(mixerByKey(k), state.mixOpts[k]); }
-  function itemColor(k){ if (COCK_COLORS[k]) return COCK_COLORS[k]; var col = mixOf(k).color, dark = ['#5A2E1A','#C2253F','#E0405A','#F26B21']; return {c:col, t: dark.indexOf(col) > -1 ? '#fff' : '#26173A'}; }
   /* the highball of a mix: liquid in the mixer's colour, ice, and its garnish */
   var FRUIT_COL = {lemon:'#F3D34A', lime:'#C9DC4E', orange:'#F7A23B'};
   /* the glass of a mix: a highball (or a wine glass for a spritz), the mixer's colour, ice, bubbles for fizzy mixers, and the garnish */
