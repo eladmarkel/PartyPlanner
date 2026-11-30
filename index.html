@@ -874,7 +874,9 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   var state = {guests:10, party:null, noon:null, hours:null, drinkers:null, mix:[40,30,30], wineTypes:[], wineMix:[], cocktails:[], cockMix:[], pitchers:{}, shake:{}, mixOpts:{}};
   var overrides = {}, editMode = false, view = 'form', userEdits = {}, grown = {};  /* userEdits: what the guest changed by hand (plus/minus, typed numbers) -> "נערך" */
   var $ = function(id){ return document.getElementById(id); };
-  var store = {get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
+  /* the age gate shows on every new visit; the answer is kept only for the current tab session (a refresh mid-form does not ask again) */
+  var store = {get:function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set:function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }};
+  try { localStorage.removeItem('chagiga18'); } catch(e){}
 
   function openApp(){ $('gate').classList.add('hidden'); $('app').removeAttribute('aria-hidden'); }
   if (store.get('chagiga18') === '1') openApp(); else setTimeout(function(){ $('gate-title').focus(); }, 50);
