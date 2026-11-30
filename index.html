@@ -189,10 +189,24 @@ footer{margin-top:36px;text-align:center;color:var(--ink-soft);font-size:14px}
 body{background:#F6F3FC}
 .hero{padding:26px 0 4px}
 .hero svg{max-width:240px;margin-top:14px}
-@keyframes slideL{from{opacity:0;transform:translateX(-26px)}}
-@keyframes slideR{from{opacity:0;transform:translateX(26px)}}
-.slide-l{animation:slideL .28s ease-out}
-.slide-r{animation:slideR .28s ease-out}
+/* page changes: a soft push like a phone's screens (View Transitions); older browsers get a short fade */
+@keyframes enter{from{opacity:0}}
+.enter{animation:enter .35s ease-out}
+.prog{view-transition-name:prog}
+@keyframes navOutF{to{transform:translateX(28%);filter:brightness(.93)}}
+@keyframes navInF{from{transform:translateX(-100%)}}
+@keyframes navOutB{to{transform:translateX(-100%)}}
+@keyframes navInB{from{transform:translateX(28%);filter:brightness(.93)}}
+@keyframes navFadeOut{to{opacity:0}}
+@keyframes navFadeIn{from{opacity:0}}
+::view-transition-group(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-fill-mode:both}
+html[data-nav="fwd"]::view-transition-old(root){animation-name:navOutF;z-index:1}
+html[data-nav="fwd"]::view-transition-new(root){animation-name:navInF;z-index:2;box-shadow:0 0 30px rgba(38,23,58,.22)}
+html[data-nav="back"]::view-transition-old(root){animation-name:navOutB;z-index:2;box-shadow:0 0 30px rgba(38,23,58,.22)}
+html[data-nav="back"]::view-transition-new(root){animation-name:navInB;z-index:1}
+html[data-nav="fade"]::view-transition-old(root){animation-name:navFadeOut;animation-duration:.3s;animation-timing-function:ease}
+html[data-nav="fade"]::view-transition-new(root){animation-name:navFadeIn;animation-duration:.45s;animation-timing-function:ease}
 .sheet{background:var(--surface);border-radius:28px;padding:6px 20px;box-shadow:0 1px 2px rgba(38,23,58,.06),0 14px 34px -18px rgba(38,23,58,.22)}
 .sheet .field{background:none;border:0;border-radius:0;margin:0;padding:22px 0}
 .sheet .field+.field{border-top:1px solid #EEE9F7}
@@ -258,7 +272,7 @@ body{background:#F6F3FC}
 .modal-card h3{margin:0 0 8px;font-family:var(--display);font-size:38px;line-height:1}
 .modal-card p{margin:0 0 18px;color:var(--ink-soft)}
 .modal-card .btns{display:flex;flex-direction:column;gap:10px}
-@media (prefers-reduced-motion: reduce){.slide-l,.slide-r{animation:none}.card,.dot{transition:none}.car{scroll-behavior:auto}}
+@media (prefers-reduced-motion: reduce){.enter{animation:none}.card,.dot{transition:none}.car{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1247,7 +1261,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   }
   function goTo(id){
     var el = $(id); if (!el) return;
-    var want = $('step1').contains(el) ? 1 : 2; if (step !== want) setStep(want);
+    var want = $('step1').contains(el) ? 1 : 2; if (step !== want) setStep(want, want > step ? 1 : -1);
     var f = el.closest('.field') || el; f.scrollIntoView({behavior:'smooth', block:'center'}); f.classList.add('flash'); setTimeout(function(){ f.classList.remove('flash'); }, 1600);
   }
   $('calc-wrap').addEventListener('click', function(e){ var g = e.target.closest('[data-goto]'); if (g) goTo(g.dataset.goto); });
@@ -1522,15 +1536,28 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
 
   /* ---------- views: the form, the shopping list, the feedback page ---------- */
   var pushed = false, pushedStep = false, step = 1;
+  /* one place for every page change. dir: 1 forward, -1 back, 0 fade, undefined no animation. The state is set at once; only the screen swap waits for the transition */
+  function transit(dir, update){
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (dir === undefined || calm){ update(); return; }
+    if (document.startViewTransition){
+      var root = document.documentElement; root.dataset.nav = dir > 0 ? 'fwd' : dir < 0 ? 'back' : 'fade';
+      var t = document.startViewTransition(update);
+      var done = function(){ delete root.dataset.nav; }; t.finished.then(done, done);
+      return;
+    }
+    update();
+    ['view-form', 'view-res'].forEach(function(id){ var el = $(id); el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); });
+  }
   function setStep(n, dir){
     step = n;
-    var box = $('step' + n);
-    $('step1').classList.toggle('hidden', n !== 1); $('step2').classList.toggle('hidden', n !== 2);
-    $('hero').classList.toggle('hidden', n !== 1); $('top2').classList.toggle('hidden', n !== 2);
-    window.scrollTo(0, 0);
-    if (dir){ box.classList.remove('slide-l', 'slide-r'); void box.offsetWidth; box.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
-    if (n === 2){ paintCars(); }
-    paintProg();
+    transit(dir, function(){
+      $('step1').classList.toggle('hidden', n !== 1); $('step2').classList.toggle('hidden', n !== 2);
+      $('hero').classList.toggle('hidden', n !== 1); $('top2').classList.toggle('hidden', n !== 2);
+      window.scrollTo(0, 0);
+      if (n === 2){ paintCars(); }
+      paintProg();
+    });
   }
   /* between the two steps: "continue" (needs the event details first) and "previous page" */
   function nextStep(){
@@ -1547,18 +1574,21 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var cur = view === 'res' ? 3 : step;
     document.querySelectorAll('#prog li').forEach(function(li){ var n = +li.dataset.n; li.classList.toggle('on', n <= cur); li.classList.toggle('now', n === cur); if (n === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
   }
-  function showView(v){
+  function showView(v, dir, after){
     view = v;
-    $('view-form').classList.toggle('hidden', v !== 'form');
-    $('view-res').classList.toggle('hidden', v !== 'res');
-    $('fb-wrap').classList.toggle('hidden', v !== 'res');
-    window.scrollTo(0, 0);
-    if (v === 'form' && step === 2) paintCars();
-    paintProg();
+    transit(dir, function(){
+      $('view-form').classList.toggle('hidden', v !== 'form');
+      $('view-res').classList.toggle('hidden', v !== 'res');
+      $('fb-wrap').classList.toggle('hidden', v !== 'res');
+      window.scrollTo(0, 0);
+      if (v === 'form' && step === 2) paintCars();
+      paintProg();
+      if (after) after();
+    });
   }
-  function goBack(){ if (pushed){ pushed = false; try { history.back(); return; } catch(e){} } showView('form'); renderGate(); }
+  function goBack(){ if (pushed){ pushed = false; try { history.back(); return; } catch(e){} } showView('form', -1); renderGate(); }
   window.addEventListener('popstate', function(){
-    if (view === 'res'){ pushed = false; showView('form'); renderGate(); }
+    if (view === 'res'){ pushed = false; showView('form', -1); renderGate(); }
     else if (view === 'form' && step === 2){ pushedStep = false; setStep(1, -1); }
   });
   $('btn-next').onclick = nextStep; $('btn-prev').onclick = prevStep; $('btn-prev-top').onclick = prevStep;
@@ -1575,7 +1605,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     if (miss.length){ goTo(miss[0][1]); return; }
     /* back from the list without changing anything: straight back to it, edits kept, no loading show */
     var key = JSON.stringify(state);
-    if (key === lastShownKey && last){ showView('res'); try { if (!pushed){ history.pushState({v:'res'}, ''); pushed = true; } } catch(e){} render(); return; }
+    if (key === lastShownKey && last){ showView('res', 1); try { if (!pushed){ history.pushState({v:'res'}, ''); pushed = true; } } catch(e){} render(); return; }
     loading = true;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, total = reduce ? 1200 : 3000;
     $('loader').classList.remove('hidden');
@@ -1590,11 +1620,9 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var gi = setInterval(show, 600);
     setTimeout(function(){
       clearInterval(gi); loading = false;
-      $('loader').classList.add('hidden');
-      editMode = false; showView('res');
+      editMode = false; showView('res', 0, function(){ $('loader').classList.add('hidden'); $('h-res').focus({preventScroll:true}); });
       try { if (!pushed){ history.pushState({v:'res'}, ''); pushed = true; } } catch(e){}
       render();
-      $('h-res').focus({preventScroll:true});
     }, total);
   });
 
