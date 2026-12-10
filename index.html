@@ -1060,7 +1060,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     return g + '<path d="M36 14H84L81 126Q81 130 77 130H43Q39 130 39 126Z" fill="none"/></g></svg>';
   }
   /* automatic split between the chosen cocktails and mixes: a mixer counts as 0.4 of a cocktail, so choosing mixers barely cuts the cocktails' share */
-  var MIXER_WEIGHT = 0.4;
+  var MIXER_WEIGHT = 0.6;
   function autoSplit(keys){
     if (!keys.length) return [];
     var w = keys.map(function(k){ return mixerByKey(k) ? MIXER_WEIGHT : 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
