@@ -244,6 +244,12 @@ html[data-nav="fade"]::view-transition-new(root){animation-name:navFadeIn;animat
 .chip{border-color:transparent;background:#F6F3FC;min-height:44px;padding:9px 18px}
 .chips .chip[aria-pressed="false"]:hover{background:#EDE7FA}
 .car-block+.car-block{margin-top:26px}
+.split-ctl{margin-top:22px}
+.modes{display:flex;gap:8px;margin-top:8px}
+.modes button{flex:1;border:2px solid transparent;background:#F6F3FC;padding:10px 6px;border-radius:18px;cursor:pointer;min-height:48px;font:inherit;font-weight:700;color:var(--ink);transition:background-color .15s,border-color .15s}
+.modes button:hover{border-color:#CFC4E6}
+.modes button[aria-pressed="true"]{background:var(--sel);border-color:var(--ink)}
+#cock-split{margin-top:16px}
 .car-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
 .car-head .field-label{margin:0}
 .car-count{font-size:14px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
@@ -499,6 +505,11 @@ html[data-nav="fade"]::view-transition-new(root){animation-name:navFadeIn;animat
         <div class="car-head"><span class="field-label" id="mix-lbl">ערבוב בכוס</span><span class="car-count" id="mix-count"></span></div>
         <div class="car" id="mix-car" role="group" aria-labelledby="mix-lbl" tabindex="0"></div>
         <div class="car-nav"><div class="dots" id="mix-dots"></div></div>
+      </div>
+      <div class="split-ctl hidden" id="split-ctl">
+        <span class="field-label" id="split-lbl">חלוקה בין סוגי הדרינקים</span>
+        <div class="modes" id="split-modes" role="group" aria-labelledby="split-lbl"><button type="button" data-sm="auto" aria-pressed="true">חלוקה שווה</button><button type="button" data-sm="manual" aria-pressed="false">שליטה ביחסים</button></div>
+        <div class="splitter hidden" id="cock-split"></div>
       </div>
     </div>
    </div>
@@ -887,7 +898,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     'אנשים באים לשתות, אבל לא להשתכר בטירוף.\nמתאים למפגשים שהאלכוהול הוא לא האירוע המרכזי.',
     'אנשים באים לשתות, והאלכוהול הוא האירוע המרכזי.\nלא חייבת להיות מסיבה קלאסית, העיקר שעושים שמח.'
   ];
-  var state = {guests:10, party:null, noon:null, hours:null, drinkers:null, mix:[40,30,30], wineTypes:[], wineMix:[], cocktails:[], cockMix:[], pitchers:{}, shake:{}, mixOpts:{}};
+  var state = {guests:10, party:null, noon:null, hours:null, drinkers:null, mix:[40,30,30], wineTypes:[], wineMix:[], cocktails:[], cockMix:[], splitMode:'auto', pitchers:{}, shake:{}, mixOpts:{}};
   var overrides = {}, editMode = false, view = 'form', userEdits = {}, grown = {};  /* userEdits: what the guest changed by hand (plus/minus, typed numbers) -> "נערך" */
   var $ = function(id){ return document.getElementById(id); };
   /* the age gate shows on every new visit; the answer is kept only for the current tab session (a refresh mid-form does not ask again) */
@@ -1059,7 +1070,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     if (deco.fruit) g += '<circle cx="84" cy="22" r="13" fill="'+FRUIT_COL[deco.fruit]+'"/><path d="M84 9v26M71 22h26M75 13l18 18M93 13l-18 18" stroke-width="1.4"/>';
     return g + '<path d="M36 14H84L81 126Q81 130 77 130H43Q39 130 39 126Z" fill="none"/></g></svg>';
   }
-  /* automatic split between the chosen cocktails and mixes: a mixer counts as 0.4 of a cocktail, so choosing mixers barely cuts the cocktails' share */
+  /* automatic split between the chosen cocktails and mixes: a mixer counts as 0.6 of a cocktail, so choosing mixers barely cuts the cocktails' share */
   var MIXER_WEIGHT = 0.6;
   function autoSplit(keys){
     if (!keys.length) return [];
@@ -1068,6 +1079,29 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     raw.map(function(x, i){ return {i:i, r:x - Math.floor(x)}; }).sort(function(a, b){ return b.r - a.r || a.i - b.i; }).slice(0, left).forEach(function(o){ base[o.i] += 1; });
     return base;
   }
+  /* manual mode starts from an even split between all the chosen drinks */
+  function evenSplit(keys){
+    var n = keys.length, base = Math.floor(100 / n), r = 100 - base * n;
+    return keys.map(function(k, i){ return base + (i < r ? 1 : 0); });
+  }
+  function startSplit(keys){ return state.splitMode === 'manual' ? evenSplit(keys) : autoSplit(keys); }
+  var SPLIT_COLORS = ['#14917A', '#8B4FA8', '#3E6FC4', '#B23A62', '#6F8F2A', '#D2691E', '#1C8EAA'];
+  function itemName(k){ var m = mixerByKey(k) || cocktailByKey(k); return m ? m.name : k; }
+  function paintSplit(){
+    var n = state.cocktails.length, manual = state.splitMode === 'manual';
+    $('split-ctl').classList.toggle('hidden', n < 2);
+    $('split-modes').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.sm === 'manual') === manual); });
+    var box = $('cock-split'); box.classList.toggle('hidden', n < 2 || !manual);
+    if (n < 2 || !manual){ box.innerHTML = ''; return; }
+    Splitter(box, {
+      segments: state.cocktails.map(function(k, i){ return {label:itemName(k), color:SPLIT_COLORS[i % SPLIT_COLORS.length]}; }),
+      values: state.cockMix, onChange:function(v){ state.cockMix = v; changed(); }
+    });
+  }
+  $('split-modes').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sm]'); if (!b || b.dataset.sm === state.splitMode) return;
+    state.splitMode = b.dataset.sm; state.cockMix = startSplit(state.cocktails); paintSplit(); changed();
+  });
   /* ---------- cocktails and mixes: two carousels, an automatic split between the chosen ones ---------- */
   /* recommended most per kind, by guests: up to 10: 2 + 2; up to 29: 2 + 3; from 30: 3 + 4 */
   function limits(g){ return g <= 10 ? {cock:2, mix:2} : g < 30 ? {cock:2, mix:3} : {cock:3, mix:4}; }
@@ -1145,7 +1179,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   });
   document.querySelectorAll('.dots').forEach(function(d){ d.addEventListener('click', function(e){ var x = e.target.closest('.dot'); if (x) goCard(x.dataset.car, +x.dataset.i); }); });
 
-  function afterPick(){ state.cockMix = autoSplit(state.cocktails); state.keepMulti = false; paintCars(); changed(); }
+  function afterPick(){ state.cockMix = startSplit(state.cocktails); state.keepMulti = false; paintCars(); paintSplit(); changed(); }
   function toggleItem(k){
     var i = state.cocktails.indexOf(k);
     if (i > -1){ state.cocktails.splice(i, 1); afterPick(); return; }
@@ -1390,7 +1424,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     if (gt){ var el = $(gt.dataset.goto); if (el){ var f = el.closest('.field') || el; f.scrollIntoView({behavior:'smooth', block:'center'}); f.classList.add('flash'); setTimeout(function(){ f.classList.remove('flash'); }, 1600); } return; }
     if (e.target.closest('[data-tomix]')){ goBack(); setTimeout(function(){ $('mix-block').scrollIntoView({behavior:'smooth', block:'center'}); toast('בחרו כאן ערבוב בכוס'); }, 50); return; }
     var ko = e.target.closest('[data-keeponly]');
-    if (ko){ var keep = ko.dataset.keeponly; state.cocktails = state.cocktails.filter(function(k){ return k === keep || !!mixerByKey(k); }); state.cockMix = autoSplit(state.cocktails); paintCars(); changed(); return; }
+    if (ko){ var keep = ko.dataset.keeponly; state.cocktails = state.cocktails.filter(function(k){ return k === keep || !!mixerByKey(k); }); state.cockMix = startSplit(state.cocktails); paintCars(); paintSplit(); changed(); return; }
     if (e.target.closest('[data-keepmulti]')){ state.keepMulti = true; render(); return; }
     var bg = e.target.closest('[data-batchgrow]');
     if (bg){ var gk = bg.dataset.batchgrow, gb = last.items.filter(function(x){ return x.key === gk; })[0];
