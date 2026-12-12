@@ -561,15 +561,16 @@ html[data-nav="fade"]::view-transition-new(root){animation-name:navFadeIn;animat
 /* ===== Calculator rules (see skill alcohol-calculator-rules) ===== */
 var EPS = 1e-9;
 /* Base: a gathering at noon, per guest who drinks, by how much they drink (light / medium / heavy). Rules v2, 22.11 */
-var PER_PERSON = {1:{beer:1.5,wine:1,cock:1.2}, 2:{beer:2,wine:2,cock:2.3}, 3:{beer:3,wine:2.5,cock:3}};
+var PER_PERSON = {1:{beer:1.5,wine:1,cock:1.2}, 2:{beer:2,wine:2,cock:2.3}, 3:{beer:2.5,wine:2.5,cock:3}};
 /* event factor: gathering in the evening x1.15, party at noon x1.2, party in the evening x1.25 */
 function eventFactor(input){ return input.party ? (input.noon ? 1.2 : 1.25) : (input.noon ? 1 : 1.15); }
 /* length: up to two hours is the base; 3 hours x1.1, 4 hours x1.2, 5 hours and more x1.25 */
 var HOURS_FACTOR = {2:1, 3:1.1, 4:1.2, 5:1.25};
 function hoursFactor(h){ return HOURS_FACTOR[h] || 1; }
-/* rounding: a remainder of up to 2 bottles (beer) or 2 glasses (wine) over whole six-packs / bottles rounds down, more rounds up.
+/* rounding: a remainder of up to 3 bottles (beer) or 2 glasses (wine) over whole six-packs / bottles rounds down, more rounds up.
    Never 0 when the drink is in the mix. From 10 guests, when we rounded down, one more six-pack / bottle is recommended (not applied). */
 var SUGGEST_GUESTS = 6;
+var BEER_THR = 3, WINE_THR = 2;
 /* cocktails and mixers draw the attention: from 50% of the mix their amount grows (nothing is taken from beer and wine):
    50-59% +15%, 60-69% +20%, from 70% on +25% (frozen: at that share the slider itself already says the event is about cocktails) */
 function cockBoost(pct){ return pct < 50 ? 1 : pct < 60 ? 1.15 : pct < 70 ? 1.2 : 1.25; }
@@ -680,8 +681,6 @@ function roundUnits(x, size, thr){
   if (rem <= thr && full >= 1) return {n:full, down:true};
   return {n:full + 1, down:false};
 }
-function sixPacks(beers, thr){ return roundUnits(beers, 6, thr == null ? 2 : thr).n; }
-function wineBottles(glasses, thr){ return roundUnits(glasses, 5, thr == null ? 2 : thr).n; }
 function splitBottles(total, ratios){
   var ideal = ratios.map(function(r){ return total * r; });
   var base = ideal.map(function(v){ return Math.floor(v + EPS); });
@@ -715,17 +714,16 @@ function calculate(input, overrides){
   var per = {beer: PER_PERSON[d].beer * f, wine: PER_PERSON[d].wine * f, cock: PER_PERSON[d].cock * f};
   var people = {beer: input.guests * input.mix[0] / 100, wine: input.guests * input.mix[1] / 100, cock: input.guests * input.mix[2] / 100};
   var r = {level: lv.level, factor: f, per: per, people: people};
-  var thr = 2;
 
   r.beers = people.beer * per.beer;
-  var rb = roundUnits(r.beers, 6, thr);
+  var rb = roundUnits(r.beers, 6, BEER_THR);
   r.sixRec = rb.n;
   /* from 10 guests, when we rounded down: suggest one more six-pack (not applied) */
   r.sixSuggest = rb.down && input.guests >= SUGGEST_GUESTS ? r.sixRec + 1 : 0;
   r.six = overrides.six != null ? overrides.six : r.sixRec;
 
   r.wineGlasses = people.wine * per.wine;
-  var rw = roundUnits(r.wineGlasses, 5, thr);
+  var rw = roundUnits(r.wineGlasses, 5, WINE_THR);
   r.wineRec = rw.n;
   r.wineSuggest = rw.down && input.guests >= SUGGEST_GUESTS ? r.wineRec + 1 : 0;
 
@@ -877,7 +875,7 @@ function decodeCalc(code){
   return {guests:v.guests, party:v.party, noon:v.noon, drinkers:v.drinkers, hours:v.hours + 2, mix:[v.beer, v.wine, 100 - v.beer - v.wine], wineTypes:wineTypes, wineMix:wineMix,
     cocktails:cocktails, mixOpts:mixOpts};
 }
-if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, decodeCalc:decodeCalc, fitToBottles:fitToBottles, garnishTotals:garnishTotals, mixChoice:mixChoice, MIXERS:MIXERS, citrusCount:citrusCount, makeMixer:makeMixer, pickBottles:pickBottles, BOTTLES:BOTTLES, sixPacks:sixPacks, calculate:calculate, computeLevel:computeLevel, roundUnits:roundUnits, eventFactor:eventFactor, cockBoost:cockBoost, hoursFactor:hoursFactor, wineBottles:wineBottles, splitBottles:splitBottles, makeBatch:makeBatch, shoppingTotals:shoppingTotals};
+if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, decodeCalc:decodeCalc, fitToBottles:fitToBottles, garnishTotals:garnishTotals, mixChoice:mixChoice, MIXERS:MIXERS, citrusCount:citrusCount, makeMixer:makeMixer, pickBottles:pickBottles, BOTTLES:BOTTLES, calculate:calculate, computeLevel:computeLevel, roundUnits:roundUnits, eventFactor:eventFactor, cockBoost:cockBoost, hoursFactor:hoursFactor, splitBottles:splitBottles, makeBatch:makeBatch, shoppingTotals:shoppingTotals};
 </script>
 
 <script>
