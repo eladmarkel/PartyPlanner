@@ -916,11 +916,12 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
   function Splitter(el, opts){
     var segs = opts.segments, step = 5;
     /* every value is a multiple of 5: the shares are rounded to 5 with the largest remainders (they still add up to 100) */
-    function toSteps(ideal, total){
-      var u = ideal.map(function(x){ return x / step; }), base = u.map(Math.floor), left = total / step - base.reduce(function(a, b){ return a + b; }, 0);
+    function toSteps(ideal, total, st){
+      st = st || step;
+      var u = ideal.map(function(x){ return x / st; }), base = u.map(Math.floor), left = total / st - base.reduce(function(a, b){ return a + b; }, 0);
       u.map(function(x, k){ return {k:k, r:x - Math.floor(x)}; }).sort(function(a, b){ return b.r - a.r || a.k - b.k; })
        .slice(0, left).forEach(function(o){ base[o.k] += 1; });
-      return base.map(function(x){ return x * step; });
+      return base.map(function(x){ return x * st; });
     }
     var vals = toSteps(opts.values, 100), startOff = vals.some(function(x, i){ return x !== opts.values[i]; });
     el.innerHTML = '';
@@ -972,7 +973,7 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
     var inputs = segs.map(function(s, i){
       var lab = document.createElement('label'); lab.className = 'pct';
       lab.innerHTML = '<span class="pn"><i style="background:'+s.color+'"></i>'+s.label+'</span>';
-      var inp = document.createElement('input'); inp.type='number'; inp.inputMode='numeric'; inp.min=0; inp.max=100; inp.step=5;
+      var inp = document.createElement('input'); inp.type='number'; inp.inputMode='numeric'; inp.min=0; inp.max=100; inp.step=1;
       inp.setAttribute('aria-label', 'אחוז ' + s.label);
       inp.addEventListener('change', function(){ setValue(i, inp.value); });
       inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ inp.blur(); } });
@@ -991,12 +992,12 @@ if (typeof module !== 'undefined') module.exports = {encodeCalc:encodeCalc, deco
       var prev = 0; for (var i=0;i<c.length;i++){ vals[i] = c[i]-prev; prev = c[i]; } vals[vals.length-1] = 100 - prev;
       paint(); opts.onChange(vals.slice());
     }
-    /* typed value: rounded to 5, the difference is spread over the others in proportion (also in steps of 5) */
+    /* typed value: kept exactly as typed (any whole number), the difference is spread over the others in proportion */
     function setValue(i, raw){
-      var v = Math.round(+raw / step) * step; if (!isFinite(v)) v = vals[i]; v = Math.max(0, Math.min(100, v));
+      var v = Math.round(+raw); if (!isFinite(v)) v = vals[i]; v = Math.max(0, Math.min(100, v));
       var others = vals.map(function(x, j){ return j; }).filter(function(j){ return j !== i; });
       var rest = 100 - v, oldRest = others.reduce(function(a, j){ return a + vals[j]; }, 0);
-      var res = toSteps(others.map(function(j){ return oldRest > 0 ? vals[j] * rest / oldRest : rest / others.length; }), rest);
+      var res = toSteps(others.map(function(j){ return oldRest > 0 ? vals[j] * rest / oldRest : rest / others.length; }), rest, 1);
       vals[i] = v; others.forEach(function(j, k){ vals[j] = res[k]; });
       paint(); opts.onChange(vals.slice());
     }
